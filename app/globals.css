@@ -3950,6 +3950,44 @@ body section:is(.reality-scroll, .syllabus-section, .learning-section, .shorts-s
   .academy-gallery-scroll { height: calc(100svh - 148px + var(--gallery-scroll-distance, 0px)); }
   .academy-gallery-scroll .academy-gallery-inner { height: calc(100svh - 148px); }
 }
+
+/* Give the learning Shorts embeds a refined frame that matches the dark teal theme. */
+body main section.learning-section .learning-video-card {
+  width: min(100%, 430px);
+  padding: 10px;
+  border: 1px solid rgba(102, 222, 194, .38);
+  border-top: 3px solid #ffb56f;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #123d39 0%, #082c2a 100%);
+  box-shadow: 0 18px 42px rgba(0, 20, 18, .28), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+body main section.learning-section .learning-video-card iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(224, 248, 239, .72);
+  border-radius: 15px;
+  background: #061a1a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .24);
+}
+body main section.learning-section .learning-video-card h3 {
+  color: #f4fbf8 !important;
+  -webkit-text-fill-color: #f4fbf8 !important;
+  padding: 7px 4px 3px;
+}
+body main section.learning-section .learning-video-grid {
+  grid-template-columns: repeat(2, minmax(0, 430px));
+  gap: 24px;
+}
+body main section.learning-section .learning-video-card:hover {
+  border-color: rgba(102, 222, 194, .7);
+  box-shadow: 0 22px 48px rgba(0, 20, 18, .34), 0 0 0 3px rgba(102, 222, 194, .08);
+}
+@media (max-width: 680px) {
+  body main section.learning-section .learning-video-grid {
+    grid-template-columns: minmax(0, 430px);
+    justify-content: center;
+  }
+}
 @media (max-width: 680px) {
   .hero-copy .admission { font-size: clamp(8px, 2.75vw, 11px); }
   .academy-footer .footer-rating { width: 100% !important; padding: 11px 15px !important; }
@@ -4976,5 +5014,363 @@ body main section.schedule-section .schedule-intro > .schedule-progress > .sched
   body main section.schedule-section .schedule-intro > .schedule-progress {
     margin-top: 22px !important;
   }
+}
+
+body main section.schedule-section .schedule-intro .schedule-progress-current {
+  color: #ffd166 !important;
+  -webkit-text-fill-color: #ffd166 !important;
+}
+
+/* Refresh the learning cards with a bolder, more spacious visual treatment. */
+body main section.learning-section .learning-card-scene { min-height: 320px; }
+body main section.learning-section .learning-card-flipper { border-radius: 22px; }
+body main section.learning-section .learning-card-face {
+  padding: 26px;
+  border: 1px solid rgba(144, 224, 207, .28);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #133e43 0%, #102e46 100%);
+  box-shadow: 0 18px 38px rgba(0, 18, 23, .22), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+body main section.learning-section .learning-card-scene:nth-child(2) .learning-card-face { background: linear-gradient(145deg, #173b4b 0%, #172d4a 100%); }
+body main section.learning-section .learning-card-scene:nth-child(3) .learning-card-face { background: linear-gradient(145deg, #183e42 0%, #12364a 100%); }
+body main section.learning-section .learning-card-front { border-top: 4px solid #62e6bf; }
+body main section.learning-section .learning-card-scene:nth-child(2) .learning-card-front { border-top-color: #ffd166; }
+body main section.learning-section .learning-card-scene:nth-child(3) .learning-card-front { border-top-color: #ff9fbd; }
+body main section.learning-section .learning-card-description {
+  color: #d0e2de !important;
+  -webkit-text-fill-color: #d0e2de !important;
+}
+body main section.learning-section .learning-card-back {
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px;
+  text-align: left;
+}
+body main section.learning-section .learning-card-back img {
+  width: 100%;
+  height: 190px;
+  flex: 0 0 190px;
+  object-fit: cover;
+  border: 1px solid rgba(170, 235, 218, .3);
+  border-radius: 14px;
+}
+body main section.learning-section .learning-card-back-title {
+  align-self: stretch;
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.35;
+}
+body main section.learning-section .learning-card-scene:hover .learning-card-face {
+  border-color: rgba(255, 209, 102, .58);
+  box-shadow: 0 22px 44px rgba(0, 18, 23, .3), 0 0 0 3px rgba(98, 230, 191, .08);
+}
+@media (max-width: 680px) {
+  body main section.learning-section .learning-card-scene { min-height: 300px; }
+  body main section.learning-section .learning-card-face { padding: 20px; }
+  body main section.learning-section .learning-card-back img { height: 170px; flex-basis: 170px; }
+}
+
+/* Use wide, landscape players for the learning videos. */
+body main section.learning-section .learning-video-grid {
+  grid-template-columns: repeat(2, minmax(0, 430px));
+  align-items: start;
+  gap: 28px;
+}
+body main section.learning-section .learning-video-card {
+  width: 100%;
+  padding: 12px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #123d39, #0b292b);
+}
+body main section.learning-section .learning-video-card iframe {
+  display: block;
+  width: 100% !important;
+  height: 242px !important;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+}
+body main section.learning-section .learning-video-card h3 {
+  align-self: stretch;
+  padding: 10px 6px 5px;
+  color: #f4fbf8 !important;
+  -webkit-text-fill-color: #f4fbf8 !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-align: left;
+}
+@media (max-width: 680px) {
+  body main section.learning-section .learning-video-grid {
+    grid-template-columns: minmax(0, 430px);
+    justify-content: center;
+  }
+  body main section.learning-section .learning-video-card iframe { height: 190px !important; aspect-ratio: 16 / 9; }
+}
+body main section.learning-section .learning-video-preview {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 242px;
+  place-items: center;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgba(224, 248, 239, .72);
+  border-radius: 12px;
+  background: #0b2024;
+  cursor: pointer;
+  isolation: isolate;
+}
+body main section.learning-section .learning-video-preview::after {
+  position: absolute;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(4, 22, 25, .55), transparent 58%);
+  content: "";
+  inset: 0;
+}
+body main section.learning-section .learning-video-preview img {
+  position: absolute;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s ease;
+  inset: 0;
+}
+body main section.learning-section .learning-video-preview:hover img { transform: scale(1.04); }
+body main section.learning-section .learning-video-play {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .72);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffbd70, #ef7b50);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .3), 0 0 0 8px rgba(255, 255, 255, .12);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+body main section.learning-section .learning-video-preview:hover .learning-video-play {
+  transform: scale(1.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .38), 0 0 0 11px rgba(255, 255, 255, .15);
+}
+body main section.learning-section .learning-video-play i {
+  width: 0;
+  height: 0;
+  margin-left: 4px;
+  border-top: 11px solid transparent;
+  border-bottom: 11px solid transparent;
+  border-left: 17px solid #163538;
+}
+body main section.learning-section .learning-video-preview-label {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  color: #f5fbf7;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+@media (max-width: 680px) {
+  body main section.learning-section .learning-video-preview { height: 190px; }
+}
+body main section.learning-section .learning-video-card {
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid rgba(153, 224, 209, .32);
+  border-radius: 20px;
+  background: linear-gradient(155deg, #123b3b 0%, #102b3d 100%);
+  box-shadow: 0 14px 34px rgba(0, 20, 22, .24);
+}
+body main section.learning-section .learning-video-preview {
+  display: block !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  border: 0 !important;
+  border-radius: 13px !important;
+  background: #0a1e25 !important;
+}
+body main section.learning-section .learning-video-preview img {
+  position: absolute !important;
+  z-index: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  inset: 0 !important;
+}
+body main section.learning-section .learning-video-preview::after {
+  position: absolute !important;
+  z-index: 1 !important;
+  background: linear-gradient(0deg, rgba(3, 20, 24, .6), transparent 62%) !important;
+  content: "";
+  inset: 0;
+}
+body main section.learning-section .learning-video-play {
+  position: absolute !important;
+  z-index: 2 !important;
+  top: 50%;
+  left: 50%;
+  width: 58px;
+  height: 58px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255, 255, 255, .85);
+  background: linear-gradient(140deg, #ffd166, #ff9864);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .32), 0 0 0 7px rgba(255, 255, 255, .16);
+}
+body main section.learning-section .learning-video-preview:hover .learning-video-play {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+body main section.learning-section .learning-video-play i { border-left-color: #163538; }
+body main section.learning-section .learning-video-preview-label {
+  position: absolute !important;
+  z-index: 2 !important;
+  right: 12px;
+  bottom: 12px !important;
+  left: auto !important;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 999px;
+  background: rgba(6, 28, 31, .72);
+  color: #fff !important;
+  font-size: 10px;
+  letter-spacing: .1em;
+}
+body main section.learning-section .learning-video-card h3 {
+  margin: 0;
+  padding: 5px 8px 8px;
+  color: #f4fbf8 !important;
+  -webkit-text-fill-color: #f4fbf8 !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-align: left;
+}
+@media (max-width: 680px) {
+  body main section.learning-section .learning-video-preview { height: auto !important; }
+}
+
+/* Keep the complete schedule progress label readable on the green panel. */
+body main section.schedule-section .schedule-intro > .schedule-progress {
+  display: flex !important;
+  width: fit-content !important;
+  max-width: 100%;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 15px;
+  border: 1px solid rgba(255, 209, 102, .42);
+  border-radius: 14px;
+  background: rgba(3, 39, 35, .72);
+}
+body main section.schedule-section .schedule-intro > .schedule-progress > .schedule-progress-count {
+  display: flex !important;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+  padding: 0 13px 0 0;
+  border-right: 1px solid rgba(255, 209, 102, .38);
+}
+body main section.schedule-section .schedule-intro > .schedule-progress > .schedule-progress-count > .schedule-progress-current,
+body main section.schedule-section .schedule-intro > .schedule-progress > .schedule-progress-count > small,
+body main section.schedule-section .schedule-intro > .schedule-progress > .schedule-progress-meta > .schedule-progress-caption {
+  color: #ffd166 !important;
+  -webkit-text-fill-color: #ffd166 !important;
+}
+body main section.schedule-section .schedule-intro > .schedule-progress > .schedule-progress-count > .schedule-progress-current {
+  font-size: 24px;
+  line-height: 1;
+}
+body main section.schedule-section .schedule-intro > .schedule-progress > .schedule-progress-count > small { font-size: 10px; }
+body main section.schedule-section .schedule-intro > .schedule-progress > .schedule-progress-meta {
+  min-width: 0;
+  gap: 7px;
+}
+body main section.schedule-section .schedule-intro > .schedule-progress > .schedule-progress-meta > .schedule-progress-caption {
+  display: block;
+  font-size: 11px;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+body main section.schedule-section .schedule-intro > .schedule-progress > .schedule-progress-meta > .schedule-progress-track { min-width: 100px; }
+@media (max-width: 380px) {
+  body main section.schedule-section .schedule-intro > .schedule-progress { gap: 9px; padding: 11px; }
+  body main section.schedule-section .schedule-intro > .schedule-progress > .schedule-progress-meta > .schedule-progress-caption { font-size: 10px; }
+}
+
+/* Final video card treatment: clean landscape preview with one clear play control. */
+body main section.learning-section .learning-video-card {
+  padding: 9px !important;
+  gap: 0 !important;
+  border-radius: 18px !important;
+  border: 1px solid rgba(132, 211, 193, .38) !important;
+  background: linear-gradient(155deg, #133b40 0%, #0c2935 100%) !important;
+}
+body main section.learning-section .learning-video-preview {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: 230px !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  border: 1px solid rgba(224, 248, 239, .56) !important;
+  border-radius: 12px !important;
+  background: #081d25 !important;
+}
+body main section.learning-section .learning-video-preview img {
+  position: absolute !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  inset: 0 !important;
+}
+body main section.learning-section .learning-video-preview::after {
+  position: absolute !important;
+  z-index: 1 !important;
+  background: linear-gradient(0deg, rgba(4, 21, 27, .36), transparent 55%) !important;
+  content: "" !important;
+  inset: 0 !important;
+}
+body main section.learning-section .learning-video-play {
+  position: absolute !important;
+  z-index: 2 !important;
+  top: 50% !important;
+  left: 50% !important;
+  display: grid !important;
+  width: 60px !important;
+  height: 60px !important;
+  place-items: center !important;
+  transform: translate(-50%, -50%) !important;
+  border: 1px solid rgba(255, 255, 255, .8) !important;
+  border-radius: 50% !important;
+  background: linear-gradient(140deg, #ffd166, #ff9563) !important;
+  box-shadow: 0 7px 24px rgba(0, 0, 0, .32), 0 0 0 8px rgba(255, 255, 255, .13) !important;
+}
+body main section.learning-section .learning-video-play i {
+  width: 0 !important;
+  height: 0 !important;
+  margin-left: 4px !important;
+  border-top: 10px solid transparent !important;
+  border-bottom: 10px solid transparent !important;
+  border-left: 15px solid #153a3b !important;
+}
+body main section.learning-section .learning-video-card h3 {
+  margin: 0 !important;
+  padding: 13px 9px 11px !important;
+  color: #f4fbf8 !important;
+  -webkit-text-fill-color: #f4fbf8 !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0 !important;
+  text-align: left !important;
+}
+@media (max-width: 680px) {
+  body main section.learning-section .learning-video-preview { height: 190px !important; }
 }
 

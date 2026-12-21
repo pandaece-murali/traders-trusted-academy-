@@ -81,12 +81,10 @@ export default function LearningCard({ title, description, image, imageAlt, inde
               <span className="learning-card-title">{highlightedTitle}</span>
               <span className="learning-card-description">{description}</span>
             </span>
-            <span className="learning-flip-hint">Scroll or click to explore <span aria-hidden="true">&#8635;</span></span>
           </span>
           <span className="learning-card-face learning-card-back" aria-hidden={!flipped}>
             <img src={image} alt={imageAlt} loading="lazy" />
             <span className="learning-card-back-title">{highlightedTitle}</span>
-            <span className="learning-flip-hint">Keep scrolling or click to return <span aria-hidden="true">&#8635;</span></span>
           </span>
         </button>
       </div>

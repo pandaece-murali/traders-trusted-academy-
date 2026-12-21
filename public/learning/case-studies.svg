@@ -1,12 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" fill="none">
-  <rect x="30" y="34" width="195" height="136" rx="12" fill="#fff" stroke="#e7dff2" stroke-width="3"/>
-  <rect x="30" y="34" width="195" height="25" rx="12" fill="#ff8c91"/>
-  <circle cx="48" cy="47" r="4" fill="#fff1e9"/><circle cx="62" cy="47" r="4" fill="#fff1e9"/><circle cx="76" cy="47" r="4" fill="#fff1e9"/>
-  <rect x="48" y="75" width="62" height="48" rx="5" fill="#f4edff"/><path d="M56 111V97l12-10 10 8 17-16" stroke="#7650c9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="48" y="135" width="155" height="8" rx="4" fill="#e7e0f2"/><rect x="48" y="150" width="109" height="7" rx="3.5" fill="#eee8f5"/>
-  <path d="M251 178c4-36 17-58 37-65 22-8 43 5 46 29l5 36h-88Z" fill="#53318c"/>
-  <circle cx="300" cy="73" r="24" fill="#ffc4a8"/><path d="M277 69c2-24 39-31 48-8l-3 9c-10-6-24-8-43-1l-2 15-7-2 7-13Z" fill="#1e214b"/>
-  <path d="m281 101 21 18 19-19 13 14-17 26-25-4-22-20 11-15Z" fill="#9b72dd"/>
-  <path d="M274 118 248 144l-26-3" stroke="#ffc4a8" stroke-width="9" stroke-linecap="round"/><path d="M284 167v25m32-25v25" stroke="#252044" stroke-width="10" stroke-linecap="round"/>
-  <path d="M253 69c-5-31 14-52 39-52" stroke="#f1a2a8" stroke-width="8" stroke-linecap="round"/><path d="M246 40a35 35 0 1 1 54 29" stroke="#f1a2a8" stroke-width="8" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" fill="none">
+  <defs><linearGradient id="bg" x1="38" y1="20" x2="670" y2="410" gradientUnits="userSpaceOnUse"><stop stop-color="#123f40"/><stop offset="1" stop-color="#102844"/></linearGradient><linearGradient id="line" x1="132" y1="284" x2="560" y2="118" gradientUnits="userSpaceOnUse"><stop stop-color="#66e3bd"/><stop offset="1" stop-color="#ffd166"/></linearGradient></defs>
+  <rect width="720" height="420" rx="28" fill="url(#bg)"/><circle cx="626" cy="68" r="112" fill="#5ce0b7" fill-opacity=".07"/><circle cx="91" cy="380" r="150" fill="#f6b85e" fill-opacity=".05"/>
+  <rect x="46" y="42" width="628" height="336" rx="18" fill="#0b202d" stroke="#4e817f" stroke-opacity=".7" stroke-width="2"/><path d="M46 102h628" stroke="#31535a" stroke-width="2"/><circle cx="76" cy="72" r="7" fill="#ff8378"/><circle cx="101" cy="72" r="7" fill="#ffd166"/><circle cx="126" cy="72" r="7" fill="#66e3bd"/><text x="160" y="79" fill="#d9ede7" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="2">TRADE REVIEW</text>
+  <path d="M92 152h536M92 204h536M92 256h536M92 308h536" stroke="#44616a" stroke-opacity=".55" stroke-dasharray="5 9"/><path d="M110 278 190 242l62 20 80-96 76 48 81-66 108 28" stroke="url(#line)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="332" cy="166" r="9" fill="#ffd166" stroke="#102a36" stroke-width="5"/><circle cx="489" cy="148" r="9" fill="#66e3bd" stroke="#102a36" stroke-width="5"/>
+  <rect x="490" y="272" width="112" height="60" rx="12" fill="#123e3c" stroke="#66e3bd" stroke-opacity=".65"/><text x="507" y="298" fill="#a9cbc1" font-family="Arial,sans-serif" font-size="12" font-weight="700">RISK CHECK</text><text x="507" y="320" fill="#66e3bd" font-family="Arial,sans-serif" font-size="17" font-weight="700">IN PLAN</text>
 </svg>

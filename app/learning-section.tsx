@@ -1,4 +1,5 @@
 import LearningCard from "./learning-card";
+import LearningVideoEmbed from "./learning-video-embed";
 
 const learningPoints = [
   {
@@ -51,18 +52,7 @@ export default function LearningSection() {
           <div className="learning-video-grid" aria-label="Learning experience videos">
             {learningVideos.map((video) => (
               <article className="learning-video-card" key={video.id}>
-                <iframe
-                  id={`youtube-video-${video.id}`}
-                  className="youtube-video-embed"
-                  data-exclusive-youtube="true"
-                  src={`https://www.youtube.com/embed/${video.id}?rel=0&controls=1&playsinline=1&enablejsapi=1`}
-                  title={video.title}
-                  loading="lazy"
-                  sandbox="allow-scripts allow-same-origin allow-presentation"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                />
+                <LearningVideoEmbed id={video.id} title={video.title} />
                 <h3>{video.title}</h3>
               </article>
             ))}
