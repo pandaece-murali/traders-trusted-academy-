@@ -170,8 +170,8 @@ export default function SyllabusSection() {
     window.open(`https://wa.me/919559421062?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
 
     const download = document.createElement("a");
-    download.href = "/options-selling-program-syllabus.pdf";
-    download.download = "options-selling-program-syllabus.pdf";
+    download.href = "/traders-trusted-academy-curriculum-english.pdf";
+    download.download = "traders-trusted-academy-curriculum-english.pdf";
     download.click();
     setLeadFormOpen(false);
   };
