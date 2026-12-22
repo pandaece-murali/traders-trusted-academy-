@@ -5,6 +5,38 @@ import { getFoilPointerProps } from "./foil-pointer";
 
 const modules = [
   {
+    id: "technical-01",
+    part: "technical",
+    number: "01",
+    color: "#ffd166",
+    title: "Secrets of Candlesticks",
+    summary: "Read candlestick structure",
+    icon: "candles",
+    description: "Technical Analysis",
+  },
+  {
+    id: "technical-02",
+    part: "technical",
+    number: "02",
+    color: "#ffb18a",
+    title: "Elliott Wave",
+    summary: "Study Elliott Wave patterns",
+    icon: "wave",
+    description: "Technical Analysis",
+  },
+  {
+    id: "technical-03",
+    part: "technical",
+    number: "03",
+    color: "#8bdcff",
+    title: "Liquidity Concept",
+    summary: "Understand market liquidity",
+    icon: "liquidity",
+    description: "Technical Analysis",
+  },
+  {
+    id: "options-01",
+    part: "options",
     number: "01",
     color: "#8bdcff",
     title: "Credit Spreads",
@@ -14,6 +46,8 @@ const modules = [
       "Mastering Bull Put and Bear Call spreads to collect premium with capped risk and defined stop levels.",
   },
   {
+    id: "options-02",
+    part: "options",
     number: "02",
     color: "#62e6bf",
     title: "Hedging Techniques",
@@ -23,6 +57,8 @@ const modules = [
       "Protecting portfolio delta against sudden market shocks, overnight gaps, and high-volatility events.",
   },
   {
+    id: "options-03",
+    part: "options",
     number: "03",
     color: "#d3b4ff",
     title: "Iron Condors",
@@ -32,6 +68,8 @@ const modules = [
       "Structuring non-directional rangebound strategies with double wing protection in stable index environments.",
   },
   {
+    id: "options-04",
+    part: "options",
     number: "04",
     color: "#ffb18a",
     title: "Strike Selection",
@@ -41,6 +79,8 @@ const modules = [
       "Utilizing Delta, Open Interest, and Expected Move calculations to choose statistically optimal strikes.",
   },
   {
+    id: "options-05",
+    part: "options",
     number: "05",
     color: "#87bbff",
     title: "Theta & Time Decay",
@@ -50,6 +90,8 @@ const modules = [
       "Understanding time decay acceleration curve and how to turn time passage into a consistent structural edge.",
   },
   {
+    id: "options-06",
+    part: "options",
     number: "06",
     color: "#ff9f9f",
     title: "Trade Adjustments",
@@ -59,6 +101,8 @@ const modules = [
       "Rolling options, adjusting spreads, and defending positions when tested before panic exits occur.",
   },
   {
+    id: "options-07",
+    part: "options",
     number: "07",
     color: "#8fe0b7",
     title: "Position Sizing",
@@ -68,6 +112,8 @@ const modules = [
       "Calculated margin management and allocating capital per setup to ensure survival through adverse market cycles.",
   },
   {
+    id: "options-08",
+    part: "options",
     number: "08",
     color: "#c3d1e2",
     title: "Capital Protection",
@@ -90,6 +136,9 @@ function ModuleIcon({ name }: { name: string }) {
       {name === "adjust" && <><path d="M6 10h20M6 22h20" /><circle cx="13" cy="10" r="3" fill="currentColor" /><circle cx="20" cy="22" r="3" fill="currentColor" /></>}
       {name === "sizing" && <><path d="M6 25h20M8 21l5-7 4 3 7-10" /><path d="M20 7h4v4" /></>}
       {name === "protect" && <><path d="M16 4 27 9v7c0 6-4.5 10-11 13C9.5 26 5 22 5 16V9l11-5Z" /><path d="m11 16 3.2 3.2L21 12" /></>}
+      {name === "candles" && <><path d="M8 5v22M16 3v26M24 7v20" /><path d="M5 10h6v9H5zM13 12h6v10h-6zM21 13h6v7h-6z" /></>}
+      {name === "wave" && <><path d="m4 24 6-13 5 8 5-13 8 18" /><path d="M4 27h24" /></>}
+      {name === "liquidity" && <><path d="M5 25h22M7 20l5-8 4 4 8-10" /><path d="M21 6h4v4M8 7h5M10.5 4.5v5" /></>}
     </svg>
   );
 }
@@ -133,23 +182,49 @@ export default function SyllabusSection() {
         <header className="syllabus-heading">
           <span className="syllabus-eyebrow"><span /> THE SYLLABUS</span>
           <h2 id="syllabus-title">Inside the <span className="content-highlight content-highlight--gold content-highlight--gradient">Professional</span><br className="syllabus-break" /> Option Selling Program</h2>
-          <p>A structured 8-module curriculum engineered to turn complex options concepts into actionable, high-probability frameworks.</p>
+          <p>A structured curriculum covering Technical Analysis and Options Trading through 11 focused modules.</p>
           <div className="syllabus-cover-meta"><span>PROGRAM YEAR · 2026</span><span>BY TRADERS TRUSTED ACADEMY</span></div>
           <span className="syllabus-author-badge" aria-hidden="true"><b>TTA</b><span>TRADERS TRUSTED ACADEMY</span></span>
         </header>
 
         <div className="syllabus-body">
-          <div className="syllabus-cards">
-            {modules.map((module) => (
-              <article className="syllabus-card" id={`syllabus-module-${module.number}`} key={module.number} style={{ borderTopColor: module.color }}>
-                <div className="module-card-top">
-                  <span className="module-number">MODULE {module.number}</span>
-                  <span className="module-icon" style={{ color: module.color }}><ModuleIcon name={module.icon} /></span>
-                </div>
-                <h3 style={{ color: module.color }}>{module.title}</h3>
-                <p>{module.description}</p>
-              </article>
-            ))}
+          <div className="syllabus-parts">
+            <section className="syllabus-part" aria-labelledby="technical-analysis-title">
+              <header className="syllabus-part-heading">
+                <span>PART 1</span>
+                <h3 id="technical-analysis-title">Technical Analysis</h3>
+              </header>
+              <div className="syllabus-cards">
+                {modules.filter((module) => module.part === "technical").map((module) => (
+                  <article className="syllabus-card" id={`syllabus-module-${module.id}`} key={module.id} style={{ borderTopColor: module.color }}>
+                    <div className="module-card-top">
+                      <span className="module-number">MODULE {module.number}</span>
+                      <span className="module-icon" style={{ color: module.color }}><ModuleIcon name={module.icon} /></span>
+                    </div>
+                    <h3 style={{ color: module.color }}>{module.title}</h3>
+                    <p>{module.description}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+            <section className="syllabus-part" aria-labelledby="options-trading-title">
+              <header className="syllabus-part-heading">
+                <span>PART 2</span>
+                <h3 id="options-trading-title">Options Trading</h3>
+              </header>
+              <div className="syllabus-cards">
+                {modules.filter((module) => module.part === "options").map((module) => (
+                  <article className="syllabus-card" id={`syllabus-module-${module.id}`} key={module.id} style={{ borderTopColor: module.color }}>
+                    <div className="module-card-top">
+                      <span className="module-number">MODULE {module.number}</span>
+                      <span className="module-icon" style={{ color: module.color }}><ModuleIcon name={module.icon} /></span>
+                    </div>
+                    <h3 style={{ color: module.color }}>{module.title}</h3>
+                    <p>{module.description}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
           </div>
         </div>
 
@@ -158,7 +233,7 @@ export default function SyllabusSection() {
           <span className="rainbow-border-spin" aria-hidden="true" />
           <span className="foil-sheet" aria-hidden="true" />
           <span className="foil-glare" aria-hidden="true" />
-          <div className="download-copy"><span className="download-mark" aria-hidden="true">↓</span><span><strong>Explore the complete curriculum</strong><small>Keep the 8-module program outline for reference.</small></span></div>
+          <div className="download-copy"><span className="download-mark" aria-hidden="true">↓</span><span><strong>Explore the complete curriculum</strong><small>Keep the 11-module program outline for reference.</small></span></div>
           <button className="download-button" type="button" onClick={() => setLeadFormOpen(true)}><span className="cta-label">Download detailed syllabus PDF <span aria-hidden="true">&#8599;</span></span></button>
         </div>
       </div>
@@ -190,7 +265,7 @@ export default function SyllabusSection() {
               <h3>Build your trading process with confidence.</h3>
               <p>Get a practical overview of our risk-first options curriculum and speak with the academy team.</p>
               <div className="lead-info-stats">
-                <span><strong>08</strong><small>Learning modules</small></span>
+                <span><strong>11</strong><small>Learning modules</small></span>
                 <span><strong>100%</strong><small>Education focused</small></span>
                 <span><strong>Risk</strong><small>First approach</small></span>
               </div>

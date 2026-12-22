@@ -582,9 +582,18 @@ h1 em { color: #8ac8ff; font-style: normal; }
 .shorts-copy .journey-eyebrow { padding: 7px 11px; border: 1px solid rgba(8,185,158,.2); border-radius: 24px; color: #087f70; background: rgba(255,255,255,.6); letter-spacing: .16em; }
 .shorts-section-mark { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 16px; padding: 15px 18px; border: 1px solid #c9ded6; border-radius: 10px; color: #087f70; background: rgba(255,255,255,.75); font-size: 12px; font-weight: 800; letter-spacing: .16em; }
 .shorts-section-mark b { color: #d83e56; font-size: 22px; }
-.video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 0; }
+.video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 280px)); justify-content: center; gap: 22px; margin-top: 0; }
 .video-card { min-width: 0; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #d1e1db; border-radius: 14px; background: #fff; box-shadow: 0 16px 35px rgba(23,54,49,.1); }
-.video-card iframe { display: block; width: 100%; aspect-ratio: 16 / 9; flex: 0 0 auto; border: 0; background: #07131f; }
+.video-card iframe { display: block; width: 100%; aspect-ratio: 9 / 16; flex: 0 0 auto; border: 0; background: #07131f; }
+.journey-video-preview { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; flex: 0 0 auto; overflow: hidden; padding: 0; border: 0; background: #102b30; cursor: pointer; }
+.journey-video-preview img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 24%; transition: transform .35s ease; }
+.journey-video-preview::after { position: absolute; inset: 35% 0 0; background: linear-gradient(180deg, transparent, rgba(5, 23, 26, .62)); content: ""; pointer-events: none; }
+.journey-video-preview:hover img { transform: scale(1.035); }
+.journey-video-preview:focus-visible { outline: 3px solid #65d7b4; outline-offset: -4px; }
+.journey-video-play { position: absolute; z-index: 1; top: 50%; left: 50%; display: grid; width: 62px; height: 62px; place-items: center; border: 1px solid rgba(255,255,255,.8); border-radius: 50%; color: #fff; background: rgba(14, 128, 111, .92); box-shadow: 0 8px 24px rgba(0,0,0,.25); transform: translate(-50%, -50%); transition: background .2s ease, scale .2s ease; }
+.journey-video-preview:hover .journey-video-play { scale: 1.08; background: #0b9b82; }
+.journey-video-play i { width: 0; height: 0; margin-left: 4px; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 14px solid currentColor; }
+.journey-video-preview-label { position: absolute; z-index: 1; right: 16px; bottom: 15px; left: 16px; color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-align: left; }
 .video-card-caption { flex: 1; padding: 16px 18px 19px; }
 .video-card-caption > span { color: #078f7a; font-size: 10px; font-weight: 800; letter-spacing: .16em; }
 .video-card-caption h3 { margin: 8px 0 0; color: #172b3d; font-size: 17px; line-height: 1.4; }
@@ -2487,6 +2496,11 @@ body { width: 100%; max-width: 100%; overflow-x: hidden; }
 .syllabus-inner { position: relative; top: auto; width: min(1440px, 100%); height: auto; min-height: 0; margin: 0 auto; overflow: visible; }
 .syllabus-heading { margin-bottom: 30px; }
 .syllabus-body { display: block; min-height: 0; overflow: visible; }
+.syllabus-parts { display: grid; gap: 34px; }
+.syllabus-part { min-width: 0; }
+.syllabus-part-heading { display: flex; align-items: baseline; gap: 13px; margin: 0 0 16px; padding-bottom: 11px; border-bottom: 1px solid rgba(255, 209, 102, .28); }
+.syllabus-part-heading > span { color: #ffd166; font-size: 11px; font-weight: 800; letter-spacing: .15em; }
+.syllabus-part-heading h3 { margin: 0; color: #f5f8f3; font-size: clamp(20px, 2vw, 27px); font-weight: 800; }
 .syllabus-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .syllabus-card { min-width: 0; min-height: 230px; padding: 24px; border: 1px solid #e0e7ed; border-top: 4px solid #1769aa; border-radius: 12px; background: #fff; box-shadow: 0 5px 18px rgba(23,43,61,.05); }
 .syllabus-card .module-card-top { align-items: center; justify-content: space-between; margin-bottom: 22px; }
@@ -5372,5 +5386,115 @@ body main section.learning-section .learning-video-card h3 {
 }
 @media (max-width: 680px) {
   body main section.learning-section .learning-video-preview { height: 190px !important; }
+}
+
+/* Larger, higher contrast syllabus call to action. */
+body main section.syllabus-section .syllabus-download > .download-button {
+  min-height: 72px;
+  padding: 0 34px;
+  border: 1px solid rgba(4, 51, 43, .3);
+  border-radius: 12px;
+  color: #062d25 !important;
+  -webkit-text-fill-color: #062d25 !important;
+  background: linear-gradient(120deg, #ffd166 0%, #ffb443 48%, #ff963c 100%);
+  box-shadow: 0 10px 26px rgba(255, 166, 56, .28);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: .045em;
+  animation: syllabus-cta-pulse 2.6s ease-in-out infinite;
+  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+}
+body main section.syllabus-section .syllabus-download > .download-button .cta-label {
+  color: #062d25 !important;
+  -webkit-text-fill-color: #062d25 !important;
+  font-size: inherit;
+}
+body main section.syllabus-section .syllabus-download > .download-button .cta-label > span {
+  color: #062d25 !important;
+  -webkit-text-fill-color: #062d25 !important;
+  font-size: 22px;
+}
+body main section.syllabus-section .syllabus-download > .download-button:hover,
+body main section.syllabus-section .syllabus-download > .download-button:focus-visible {
+  transform: translateY(-4px) scale(1.025);
+  filter: brightness(1.06) saturate(1.08);
+  box-shadow: 0 16px 34px rgba(255, 166, 56, .4), 0 0 0 5px rgba(255, 209, 102, .18);
+  animation-play-state: paused;
+}
+@keyframes syllabus-cta-pulse {
+  0%, 100% { box-shadow: 0 10px 26px rgba(255, 166, 56, .28); }
+  50% { box-shadow: 0 14px 32px rgba(255, 166, 56, .42), 0 0 0 5px rgba(255, 209, 102, .11); }
+}
+@media (max-width: 680px) {
+  body main section.syllabus-section .syllabus-download > .download-button {
+    min-height: 62px;
+    padding: 0 20px;
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body main section.syllabus-section .syllabus-download > .download-button { animation: none; transition: none; }
+}
+
+body main section.syllabus-section .syllabus-heading > .syllabus-cover-meta {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+body main section.syllabus-section .syllabus-part:first-child > .syllabus-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1126px;
+  margin-inline: auto;
+}
+@media (max-width: 1000px) {
+  body main section.syllabus-section .syllabus-part:first-child > .syllabus-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  body main section.syllabus-section .syllabus-part:first-child > .syllabus-cards {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 680px) {
+  body main section.hero-card .hero-copy > .benefit-list {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  body main section.hero-card .hero-copy > .benefit-list > .benefit {
+    gap: 7px;
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+  body main section.hero-card .hero-copy > .benefit-list > .benefit:nth-child(3) {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+}
+body main section.hero-card > .hero-footer > span:not(.footer-divider) {
+  padding: 8px 11px;
+  border: 1px solid rgba(166, 240, 216, .2);
+  border-radius: 999px;
+  color: #d5f7eb;
+  background: rgba(13, 113, 98, .28);
+  letter-spacing: .11em;
+}
+body main section.hero-card > .hero-footer > span:not(.footer-divider) b {
+  color: #ffd166;
+}
+@media (max-width: 680px) {
+  body main section.hero-card > .hero-footer {
+    justify-content: center;
+    gap: 8px;
+  }
+  body main section.hero-card > .hero-footer > span:not(.footer-divider) {
+    padding: 7px 9px;
+    font-size: 9px;
+    text-align: center;
+  }
+  body main section.hero-card > .hero-footer > .footer-divider { display: none; }
 }
 

@@ -2,6 +2,7 @@ import Image from "next/image";
 import ScheduleSection from "./schedule-section";
 import RiskCardStack from "./risk-card-stack";
 import FAQItem from "./faq-item";
+import JourneyVideoEmbed from "./journey-video-embed";
 
 const riskPoints = [
   {
@@ -91,18 +92,7 @@ export default function JourneySections() {
         <div className="journey-inner video-grid" aria-label="Options education student stories">
           {academyVideos.map((video) => (
             <article className="video-card" key={video.id}>
-              <iframe
-                id={`youtube-video-${video.id}`}
-                className="youtube-video-embed"
-                data-exclusive-youtube="true"
-                src={`https://www.youtube.com/embed/${video.id}?rel=0&controls=1&playsinline=1&enablejsapi=1`}
-                title={video.title}
-                loading="lazy"
-                sandbox="allow-scripts allow-same-origin allow-presentation"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
+              <JourneyVideoEmbed id={video.id} title={video.title} />
               <div className="video-card-caption">
                 <span>STUDENT STORY</span>
                 <h3>{video.title.slice(0, video.title.indexOf(video.highlight))}<span className={`content-highlight content-highlight--${video.accent}`}>{video.highlight}</span>{video.title.slice(video.title.indexOf(video.highlight) + video.highlight.length)}</h3>
