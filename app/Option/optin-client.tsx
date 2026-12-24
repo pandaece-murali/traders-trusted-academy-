@@ -10,6 +10,9 @@ import IconEntrance from "../icon-entrance";
 import PressRipple from "../press-ripple";
 import ShimmerImage from "../shimmer-image";
 
+const COURSE_REDIRECT_URL =
+  "https://walee.courses.store/937574?utm_source%3Dother%26utm_medium%3Dtutor-course-referral%26utm_campaign%3Dcourse-overview-webapp";
+
 const forYouItems = [
   "Working professionals who want a time-efficient options framework (30 mins/day) without 6 hours of chart watching.",
   "Learners who want a step-by-step, defined-risk roadmap instead of fragmented social media videos.",
@@ -374,6 +377,8 @@ function StudentVideoFacade({ id, title }: { id: string; title: string }) {
 export default function OptinClient() {
   const [mounted, setMounted] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -428,21 +433,45 @@ export default function OptinClient() {
     }, 450);
   };
 
-  const handleLeadSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleLeadSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submitting) return;
+
     const formData = new FormData(event.currentTarget);
     const name = String(formData.get("name") ?? "").trim();
     const phone = String(formData.get("phone") ?? "").trim();
     const experience = String(formData.get("experience") ?? "");
-    const message = `Hi, I would like the detailed options syllabus and a callback.\nName: ${name}\nPhone: ${phone}\nTrading experience: ${experience}`;
-    window.open(`https://wa.me/919559421062?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
 
-    const download = document.createElement("a");
-    download.href = "/traders-trusted-academy-curriculum-english.pdf";
-    download.download = "traders-trusted-academy-curriculum-english.pdf";
-    download.click();
+    setSubmitting(true);
+    setSubmitError(null);
 
-    setSubmitted(true);
+    try {
+      const response = await fetch("/api/ghl-lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, phone, experience }),
+      });
+
+      const data = (await response.json()) as { ok?: boolean; error?: string };
+      if (!response.ok || !data.ok) {
+        setSubmitError(data.error ?? "Could not submit your request. Please try again.");
+        setSubmitting(false);
+        return;
+      }
+
+      const download = document.createElement("a");
+      download.href = "/traders-trusted-academy-curriculum-english.pdf";
+      download.download = "traders-trusted-academy-curriculum-english.pdf";
+      download.click();
+
+      setSubmitted(true);
+      window.setTimeout(() => {
+        window.location.assign(COURSE_REDIRECT_URL);
+      }, 250);
+    } catch {
+      setSubmitError("Network error while submitting form. Please try again.");
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -949,6 +978,24 @@ export default function OptinClient() {
               </p>
             </div>
 
+            {submitError && (
+              <div
+                role="alert"
+                style={{
+                  padding: "12px 16px",
+                  borderRadius: "10px",
+                  marginBottom: "18px",
+                  background: "rgba(255, 110, 110, 0.14)",
+                  border: "1px solid rgba(255, 110, 110, 0.45)",
+                  color: "#ffb4b4",
+                  fontSize: "14px",
+                  fontWeight: 600,
+                }}
+              >
+                {submitError}
+              </div>
+            )}
+
             {submitted && (
               <div
                 style={{
@@ -962,7 +1009,11 @@ export default function OptinClient() {
                   fontWeight: 600,
                 }}
               >
-                ✓ Request received! Your syllabus PDF download has started and WhatsApp is opening.
+                ✓ Request received! Your syllabus PDF download has started and you are being redirected to the{" "}
+                <a href={COURSE_REDIRECT_URL} style={{ color: "#ffd166", textDecoration: "underline" }}>
+                  course page
+                </a>
+                .
               </div>
             )}
 
@@ -1013,8 +1064,8 @@ export default function OptinClient() {
                   </select>
                 </label>
 
-                <button type="submit" className="optin-cta-btn" style={{ width: "100%", marginTop: "4px" }}>
-                  <span>Request Syllabus &amp; Call Back</span>
+                <button type="submit" className="optin-cta-btn" style={{ width: "100%", marginTop: "4px" }} disabled={submitting}>
+                  <span>{submitting ? "Submitting..." : "Request Syllabus & Call Back"}</span>
                   <span className="optin-cta-icon" aria-hidden="true">↗</span>
                 </button>
                 <div className="optin-form-trust">
