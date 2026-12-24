@@ -602,8 +602,8 @@ export default function OptinClient() {
 
           <div className="optin-cta-wrap">
             <button type="button" className="optin-cta-btn optin-cta-btn--teal" onClick={scrollToForm}>
-              <span>Request Detailed Syllabus PDF</span>
-              <span aria-hidden="true">↓</span>
+              <span>Book 1:1 Rule-Based Option Hedging System</span>
+              <span aria-hidden="true">↗</span>
             </button>
             <p className="optin-cta-note">
               No high-pressure sales calls · Structured educational guidance only
@@ -646,7 +646,7 @@ export default function OptinClient() {
 
           <div className="optin-cta-wrap">
             <button type="button" className="optin-cta-btn" onClick={scrollToForm}>
-              <span>Book Your Live Orientation</span>
+              <span>Book 1:1 Rule-Based Option Hedging System</span>
               <span aria-hidden="true">↗</span>
             </button>
           </div>
