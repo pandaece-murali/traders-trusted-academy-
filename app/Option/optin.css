@@ -691,7 +691,7 @@
   font-weight: 700;
 }
 
-/* Section 4: 3x2 Curriculum / Program Pillars Grid */
+/* Section 4: Complete 2-Part Curriculum Grid */
 .optin-modules-section {
   padding: 76px 0;
   background:
@@ -700,21 +700,101 @@
   border-bottom: 1px solid rgba(114, 244, 217, 0.14);
 }
 
+.optin-curriculum-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 14px;
+  color: #88b5a9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.optin-curriculum-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 6px 13px 6px 7px;
+  border: 1px solid rgba(8, 209, 177, 0.34);
+  border-radius: 999px;
+  background: rgba(11, 53, 44, 0.85);
+  color: #bcefe5;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.optin-curriculum-badge b {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #08d1b1;
+  color: #06211c;
+  font-size: 9.5px;
+  font-weight: 900;
+}
+
+.optin-curriculum-part {
+  margin-bottom: 38px;
+}
+
+.optin-part-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(114, 244, 217, 0.16);
+}
+
+.optin-part-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(8, 209, 177, 0.14);
+  border: 1px solid rgba(8, 209, 177, 0.35);
+  color: #72f4d9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.optin-part-head h3 {
+  margin: 0;
+  font-size: clamp(20px, 2.2vw, 24px);
+  font-weight: 800;
+  color: #f4fbf9;
+  letter-spacing: -0.02em;
+}
+
 .optin-modules-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  margin-bottom: 36px;
+  gap: 18px;
+}
+
+.optin-modules-grid--options {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .optin-module-card {
-  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
   border-radius: 14px;
   border: 1px solid rgba(114, 244, 217, 0.18);
   border-top-width: 3px;
   background: linear-gradient(155deg, rgba(13, 62, 51, 0.94), rgba(7, 36, 30, 0.96));
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .optin-module-card:hover {
@@ -722,15 +802,77 @@
   box-shadow: 0 22px 44px rgba(0, 0, 0, 0.34);
 }
 
-.optin-module-card h3 {
-  margin: 0 0 8px;
-  font-size: 18px;
+.optin-module-card--premium {
+  border-color: rgba(255, 209, 102, 0.38);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 209, 102, 0.14), transparent 55%),
+    linear-gradient(155deg, rgba(24, 58, 48, 0.96), rgba(9, 34, 29, 0.98));
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28), 0 0 24px rgba(255, 209, 102, 0.08);
+}
+
+.optin-module-card--premium:hover {
+  border-color: rgba(255, 209, 102, 0.68);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.38), 0 0 28px rgba(255, 209, 102, 0.16);
+}
+
+.optin-module-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.optin-module-num {
+  font-size: 11px;
   font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #88b5a9;
+}
+
+.optin-module-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.optin-premium-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: linear-gradient(105deg, #ffe18a, #f4a86b);
+  color: #102a24;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(255, 209, 102, 0.24);
+}
+
+.optin-module-icon {
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.optin-module-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.optin-module-card h4 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
 }
 
 .optin-module-card p {
   margin: 0;
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.6;
   color: #b7d3cb;
 }
@@ -1296,9 +1438,16 @@
   line-height: 1.6;
 }
 
+@media (max-width: 1040px) {
+  .optin-modules-grid--options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 860px) {
   .optin-compare-grid,
   .optin-modules-grid,
+  .optin-modules-grid--options,
   .optin-gallery-grid,
   .optin-mentor-card,
   .optin-form-row {

@@ -62,44 +62,143 @@ const roadblocks = [
   },
 ];
 
-const programPillars = [
+const technicalModules = [
   {
+    number: "01",
+    title: "Secrets of Candlesticks",
+    description: "Technical Analysis",
+    color: "#ffd166",
+    icon: "candles",
+    premium: false,
+  },
+  {
+    number: "02",
+    title: "Elliott Wave",
+    description: "Technical Analysis",
+    color: "#ffb18a",
+    icon: "wave",
+    premium: false,
+  },
+  {
+    number: "03",
+    title: "Liquidity Concept",
+    description: "Technical Analysis",
+    color: "#8bdcff",
+    icon: "liquidity",
+    premium: false,
+  },
+  {
+    number: "04",
+    title: "Institutional Entry Modules",
+    description: "Precision institutional order blocks, smart-money accumulation zones, and high-probability entry triggers.",
+    color: "#ffd166",
+    icon: "institutional",
+    premium: true,
+  },
+  {
+    number: "05",
+    title: "Volume Spread Analysis",
+    description: "Decoding volume-to-price spread anomalies to spot institutional absorption, climax, and smart-money intent.",
+    color: "#72f4d9",
+    icon: "vsa",
+    premium: true,
+  },
+  {
+    number: "06",
+    title: "Order Flow",
+    description: "Reading footprint imbalances, delta divergence, and resting liquidity to confirm institutional entries.",
+    color: "#ffb18a",
+    icon: "orderflow",
+    premium: true,
+  },
+];
+
+const optionsModules = [
+  {
+    number: "01",
     title: "Credit Spreads",
     description: "Mastering Bull Put and Bear Call spreads to collect premium with capped risk and defined stop levels.",
     color: "#8bdcff",
-    svg: "spread",
+    icon: "spread",
   },
   {
+    number: "02",
     title: "Hedging Techniques",
     description: "Protecting portfolio delta against sudden market shocks, overnight gaps, and high-volatility events.",
     color: "#62e6bf",
-    svg: "hedge",
+    icon: "hedge",
   },
   {
+    number: "03",
     title: "Iron Condors",
     description: "Structuring non-directional rangebound strategies with double wing protection in stable index environments.",
     color: "#d3b4ff",
-    svg: "condor",
+    icon: "condor",
   },
   {
+    number: "04",
     title: "Strike Selection",
     description: "Utilizing Delta, Open Interest, and Expected Move calculations to choose statistically optimal strikes.",
     color: "#ffb18a",
-    svg: "strike",
+    icon: "strike",
   },
   {
+    number: "05",
     title: "Theta & Time Decay",
-    description: "Understanding the time decay acceleration curve and turning time passage into a structural edge.",
+    description: "Understanding time decay acceleration curve and how to turn time passage into a consistent structural edge.",
     color: "#87bbff",
-    svg: "theta",
+    icon: "theta",
   },
   {
-    title: "Adjustments & Capital Protection",
-    description: "Rolling tested spreads by clear rules, sizing margin per setup, and enforcing max drawdown limits.",
-    color: "#ffd166",
-    svg: "protect",
+    number: "06",
+    title: "Trade Adjustments",
+    description: "Rolling options, adjusting spreads, and defending positions when tested before panic exits occur.",
+    color: "#ff9f9f",
+    icon: "adjust",
+  },
+  {
+    number: "07",
+    title: "Position Sizing",
+    description: "Calculated margin management and allocating capital per setup to ensure survival through adverse market cycles.",
+    color: "#8fe0b7",
+    icon: "sizing",
+  },
+  {
+    number: "08",
+    title: "Capital Protection",
+    description: "Designing drawdown rules, max weekly loss thresholds, and structural risk limits to defend primary equity.",
+    color: "#c3d1e2",
+    icon: "protect",
   },
 ];
+
+function CurriculumModuleIcon({ name }: { name: string }) {
+  const common = {
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.7,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+  };
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true" {...common}>
+      {name === "candles" && <><path d="M8 5v22M16 3v26M24 7v20" /><path d="M5 10h6v9H5zM13 12h6v10h-6zM21 13h6v7h-6z" /></>}
+      {name === "wave" && <><path d="m4 24 6-13 5 8 5-13 8 18" /><path d="M4 27h24" /></>}
+      {name === "liquidity" && <><path d="M5 25h22M7 20l5-8 4 4 8-10" /><path d="M21 6h4v4M8 7h5M10.5 4.5v5" /></>}
+      {name === "institutional" && <><rect x="5" y="13" width="22" height="13" rx="2" /><path d="M9 13V9a7 7 0 0 1 14 0v4M16 18v4" /><circle cx="16" cy="18" r="1.5" fill="currentColor" /></>}
+      {name === "vsa" && <><path d="M5 25h22M7 25V16M13 25V10M19 25V13M25 25V7" /><path d="M7 12l6-4 6 3 6-6" /></>}
+      {name === "orderflow" && <><path d="M6 8h9M6 14h14M6 20h11M6 26h17" /><path d="M21 6v14M18 17l3 3 3-3" /></>}
+      {name === "spread" && <><path d="M5 24h22M7 20l5-6 4 3 9-10" /><path d="M20 7h5v5" /></>}
+      {name === "hedge" && <><path d="M16 4 27 9v7c0 6-4.5 10-11 13C9.5 26 5 22 5 16V9l11-5Z" /><path d="M10 17h12M18 13l4 4-4 4" /></>}
+      {name === "condor" && <><path d="M5 23h22M7 19l5-6 4 4 5-8 4 6" /><path d="M8 8v4M24 8v4" /></>}
+      {name === "strike" && <><path d="M6 25V7M6 25h21M10 20l5-5 4 2 7-9" /><circle cx="26" cy="8" r="2" /></>}
+      {name === "theta" && <><circle cx="16" cy="16" r="11" /><path d="M16 9v7l5 3M12 4h8" /></>}
+      {name === "adjust" && <><path d="M6 10h20M6 22h20" /><circle cx="13" cy="10" r="3" fill="currentColor" /><circle cx="20" cy="22" r="3" fill="currentColor" /></>}
+      {name === "sizing" && <><path d="M6 25h20M8 21l5-7 4 3 7-10" /><path d="M20 7h4v4" /></>}
+      {name === "protect" && <><path d="M16 4 27 9v7c0 6-4.5 10-11 13C9.5 26 5 22 5 16V9l11-5Z" /><path d="m11 16 3.2 3.2L21 12" /></>}
+    </svg>
+  );
+}
 
 const learningVisuals = [
   {
@@ -554,38 +653,83 @@ export default function OptinClient() {
         </div>
       </section>
 
-      {/* 4. What Happens Inside (3 x 2 Grid) */}
+      {/* 4. What Happens Inside — Complete 2-Part Curriculum */}
       <section className="optin-modules-section" id="curriculum" aria-labelledby="modules-title">
         <div className="optin-container">
           <div className="optin-section-head">
             <span className="optin-eyebrow">The Syllabus</span>
             <h2 id="modules-title">
-              Inside the <em className="content-highlight content-highlight--mint">Professional</em> Option Selling &amp; Hedging Program
+              Inside the <em className="content-highlight content-highlight--mint">Professional</em> Option Selling Program
             </h2>
             <p>
-              A structured curriculum engineered to turn complex options concepts into actionable, high-probability frameworks.
+              A structured curriculum covering Technical Analysis and Options Trading through 14 focused modules.
             </p>
+            <div className="optin-curriculum-meta">
+              <span>PROGRAM YEAR · 2026</span>
+              <span>BY TRADERS TRUSTED ACADEMY</span>
+            </div>
+            <div className="optin-curriculum-badge" aria-hidden="true">
+              <b>TTA</b>
+              <span>TRADERS TRUSTED ACADEMY</span>
+            </div>
           </div>
 
-          <div className="optin-modules-grid">
-            {programPillars.map((pillar, idx) => (
-              <article
-                className="optin-module-card optin-reveal"
-                key={pillar.title}
-                style={{ borderTopColor: pillar.color, "--reveal-delay": `${idx * 80}ms` } as CSSProperties}
-              >
-                <div className="optin-card-visual">
-                  <AnimatedCardSvg type={pillar.svg} color={pillar.color} />
-                </div>
-                <h3 style={{ color: pillar.color }}>{pillar.title}</h3>
-                <p>{pillar.description}</p>
-              </article>
-            ))}
+          <div className="optin-curriculum-part">
+            <header className="optin-part-head">
+              <span className="optin-part-label">PART 1</span>
+              <h3>Technical Analysis</h3>
+            </header>
+            <div className="optin-modules-grid">
+              {technicalModules.map((mod, idx) => (
+                <article
+                  className={`optin-module-card optin-reveal${mod.premium ? " optin-module-card--premium" : ""}`}
+                  key={`ta-${mod.number}`}
+                  style={{ borderTopColor: mod.color, "--reveal-delay": `${idx * 65}ms` } as CSSProperties}
+                >
+                  <div className="optin-module-top">
+                    <span className="optin-module-num">MODULE {mod.number}</span>
+                    <div className="optin-module-top-right">
+                      {mod.premium && <span className="optin-premium-badge">★ PREMIUM</span>}
+                      <span className="optin-module-icon" style={{ color: mod.color }}>
+                        <CurriculumModuleIcon name={mod.icon} />
+                      </span>
+                    </div>
+                  </div>
+                  <h4 style={{ color: mod.color }}>{mod.title}</h4>
+                  <p>{mod.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="optin-curriculum-part">
+            <header className="optin-part-head">
+              <span className="optin-part-label">PART 2</span>
+              <h3>Options Trading</h3>
+            </header>
+            <div className="optin-modules-grid optin-modules-grid--options">
+              {optionsModules.map((mod, idx) => (
+                <article
+                  className="optin-module-card optin-reveal"
+                  key={`opt-${mod.number}`}
+                  style={{ borderTopColor: mod.color, "--reveal-delay": `${idx * 65}ms` } as CSSProperties}
+                >
+                  <div className="optin-module-top">
+                    <span className="optin-module-num">MODULE {mod.number}</span>
+                    <span className="optin-module-icon" style={{ color: mod.color }}>
+                      <CurriculumModuleIcon name={mod.icon} />
+                    </span>
+                  </div>
+                  <h4 style={{ color: mod.color }}>{mod.title}</h4>
+                  <p>{mod.description}</p>
+                </article>
+              ))}
+            </div>
           </div>
 
           <div className="optin-cta-wrap">
             <button type="button" className="optin-cta-btn" onClick={scrollToForm}>
-              <span>Download Full 8-Module Syllabus</span>
+              <span>Download Full 14-Module Syllabus</span>
               <span aria-hidden="true">↗</span>
             </button>
           </div>
@@ -760,7 +904,7 @@ export default function OptinClient() {
               <span className="optin-value-strike">₹5,000/-</span>
             </li>
             <li>
-              Complete 8-Module Option Selling &amp; Hedging Roadmap
+              Complete 14-Module Technical &amp; Option Selling Roadmap
               <span className="optin-value-strike">₹3,000/-</span>
             </li>
             <li>
@@ -801,7 +945,7 @@ export default function OptinClient() {
               <span className="optin-eyebrow">Explore Program &amp; Curriculum</span>
               <h2 id="inline-optin-title">Request Syllabus &amp; Call Back</h2>
               <p>
-                Receive the detailed 8-module syllabus brochure PDF and speak with our admissions counselor.
+                Receive the detailed 14-module syllabus brochure PDF and speak with our admissions counselor.
               </p>
             </div>
 
