@@ -459,11 +459,6 @@ export default function OptinClient() {
         return;
       }
 
-      const download = document.createElement("a");
-      download.href = "/traders-trusted-academy-curriculum-english.pdf";
-      download.download = "traders-trusted-academy-curriculum-english.pdf";
-      download.click();
-
       setSubmitted(true);
       window.setTimeout(() => {
         window.location.assign(COURSE_REDIRECT_URL);
@@ -1009,7 +1004,7 @@ export default function OptinClient() {
                   fontWeight: 600,
                 }}
               >
-                ✓ Request received! Your syllabus PDF download has started and you are being redirected to the{" "}
+                ✓ Request received! You are being redirected to the{" "}
                 <a href={COURSE_REDIRECT_URL} style={{ color: "#ffd166", textDecoration: "underline" }}>
                   course page
                 </a>

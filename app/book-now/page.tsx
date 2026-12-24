@@ -45,9 +45,14 @@ export default function BookNowPage() {
         </section>
 
         <footer className="book-footer">
-          <Link href="/Option">← Back to Option Selling Program</Link>
-          <span>·</span>
-          <Link href="/">Main Academy Page</Link>
+          <Link className="book-btn book-btn--primary" href="/Option">
+            <span className="book-btn-arrow" aria-hidden="true">←</span>
+            <span>Back to Option Selling Program</span>
+          </Link>
+          <Link className="book-btn book-btn--secondary" href="/">
+            <span>Main Academy Page</span>
+            <span className="book-btn-arrow" aria-hidden="true">↗</span>
+          </Link>
         </footer>
       </div>
 

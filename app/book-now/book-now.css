@@ -71,23 +71,100 @@
 }
 
 .book-footer {
-  margin-top: 24px;
+  margin-top: 28px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+}
+
+.book-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 10px;
   font-size: 14px;
-  color: #9dc2b8;
-}
-
-.book-footer a {
-  color: #72f4d9;
-  font-weight: 600;
+  font-weight: 800;
+  letter-spacing: 0.03em;
   text-decoration: none;
+  transition: transform 0.24s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease;
 }
 
-.book-footer a:hover {
-  text-decoration: underline;
+.book-btn--primary {
+  background: linear-gradient(135deg, #08d1b1 0%, #50ddc1 100%);
+  color: #06211c;
+  border: 1px solid rgba(114, 244, 217, 0.85);
+  box-shadow: 0 10px 26px rgba(8, 209, 177, 0.28), 0 0 0 0 rgba(8, 209, 177, 0.42);
+  animation: book-btn-halo 2.8s ease-in-out infinite;
+}
+
+.book-btn--primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: translateX(-160%);
+  animation: book-btn-shine 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.book-btn--primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 16px 36px rgba(8, 209, 177, 0.44), 0 0 22px rgba(114, 244, 217, 0.32);
+}
+
+.book-btn--secondary {
+  background: rgba(11, 53, 44, 0.85);
+  color: #dff5ef;
+  border: 1px solid rgba(114, 244, 217, 0.32);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+}
+
+.book-btn--secondary:hover {
+  transform: translateY(-2px);
+  border-color: rgba(114, 244, 217, 0.72);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+}
+
+.book-btn-arrow {
+  display: inline-flex;
+  transition: transform 0.24s ease;
+}
+
+.book-btn--primary:hover .book-btn-arrow {
+  transform: translateX(-3px);
+}
+
+.book-btn--secondary:hover .book-btn-arrow {
+  transform: translate(2px, -2px);
+}
+
+@keyframes book-btn-halo {
+  0%, 100% {
+    box-shadow: 0 10px 26px rgba(8, 209, 177, 0.28), 0 0 0 0 rgba(8, 209, 177, 0.42);
+  }
+  50% {
+    box-shadow: 0 12px 32px rgba(8, 209, 177, 0.4), 0 0 0 8px rgba(8, 209, 177, 0);
+  }
+}
+
+@keyframes book-btn-shine {
+  0%, 58% { transform: translateX(-160%); }
+  100% { transform: translateX(280%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-btn--primary,
+  .book-btn--primary::after {
+    animation: none;
+  }
 }
 
 @media (max-width: 560px) {
