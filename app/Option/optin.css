@@ -1011,6 +1011,11 @@
   background: #051b17;
 }
 
+.optin-gallery-media .shimmer-image {
+  width: 100%;
+  height: 100%;
+}
+
 .optin-gallery-media img {
   width: 100%;
   height: 100%;
@@ -1550,17 +1555,6 @@
   .optin-compare-card {
     padding: 22px 18px;
   }
-}
-
-.optin-visual-process-section,
-.optin-gallery-section,
-.optin-videos-section,
-.optin-mentor-section,
-.optin-value-section,
-.optin-form-section,
-.optin-faq-section {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 680px;
 }
 
 @media (prefers-reduced-motion: reduce) {

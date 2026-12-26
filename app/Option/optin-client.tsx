@@ -8,7 +8,6 @@ import { getFoilPointerProps } from "../foil-pointer";
 import HighlightReveal from "../highlight-reveal";
 import IconEntrance from "../icon-entrance";
 import PressRipple from "../press-ripple";
-import ShimmerImage from "../shimmer-image";
 
 const forYouItems = [
   "Working professionals who want a time-efficient options framework (30 mins/day) without 6 hours of chart watching.",
@@ -219,15 +218,6 @@ const learningVisuals = [
     image: "/learning/trade-journal.svg",
     imageAlt: "Illustration of a checked trading journal and checklist",
   },
-];
-
-const academyMoments = [
-  { title: "Workshop session", src: "https://traderstrustedacademy.org/main1.png" },
-  { title: "Trading setup", src: "https://traderstrustedacademy.org/2nd.png" },
-  { title: "Market analyst", src: "https://traderstrustedacademy.org/side2.png" },
-  { title: "Trading journal", src: "https://traderstrustedacademy.org/down1.png" },
-  { title: "Group celebration", src: "https://traderstrustedacademy.org/down2.png" },
-  { title: "Certificate", src: "https://traderstrustedacademy.org/down3.png" },
 ];
 
 const studentVideos = [
@@ -741,39 +731,6 @@ export default function OptinClient() {
         </div>
       </section>
 
-      {/* 4C. Inside the Academy — Image Gallery Section (Deep Emerald) */}
-      <section className="optin-gallery-section" id="gallery" aria-labelledby="optin-gallery-title">
-        <div className="optin-container">
-          <div className="optin-section-head">
-            <span className="optin-eyebrow">Inside the Academy</span>
-            <h2 id="optin-gallery-title">
-              Moments From Our <em className="content-highlight content-highlight--blue">Learning Community</em>
-            </h2>
-            <p>
-              A glimpse into the workshops, mentorship sessions, and professional gatherings that define the Traders Trusted experience.
-            </p>
-          </div>
-
-          <div className="optin-gallery-grid">
-            {academyMoments.map((moment, idx) => (
-              <figure
-                className="optin-gallery-card optin-reveal"
-                key={moment.src}
-                style={{ "--reveal-delay": `${idx * 70}ms` } as CSSProperties}
-              >
-                <div className="optin-gallery-media">
-                  <ShimmerImage src={moment.src} alt={moment.title} />
-                </div>
-                <figcaption>
-                  <span>{moment.title}</span>
-                  <span style={{ color: "#8ac8ff" }} aria-hidden="true">↗</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 4D. Student Stories & Live Classroom Videos (3 + 2 Centered Grid) */}
       <section className="optin-videos-section" aria-labelledby="optin-videos-title">
         <div className="optin-container">
@@ -932,7 +889,6 @@ export default function OptinClient() {
             <div className="footer-nav-block">
               <h3>Explore</h3>
               <a href="#curriculum">Curriculum <span>›</span></a>
-              <a href="#gallery">Academy Gallery <span>›</span></a>
               <Link href="/orientation">Book 1:1 Orientation <span>›</span></Link>
               <a href="#value-stack-title">Live Orientation <span>›</span></a>
               <Link href="/book-now">Book 1:1 Call <span>›</span></Link>
