@@ -4,6 +4,9 @@ import Link from "next/link";
 import Script from "next/script";
 import "./book-now.css";
 
+const PAYMENT_PAGE_URL =
+  "https://walee.courses.store/937574?utm_source%3Dother%26utm_medium%3Dtutor-course-referral%26utm_campaign%3Dcourse-overview-webapp";
+
 export const metadata: Metadata = {
   title: "Book Now | Traders Trusted Academy",
   description:
@@ -44,16 +47,24 @@ export default function BookNowPage() {
           />
         </section>
 
-        <footer className="book-footer">
-          <Link className="book-btn book-btn--primary" href="/option">
-            <span className="book-btn-arrow" aria-hidden="true">←</span>
-            <span>Back to Option Selling Program</span>
-          </Link>
-          <Link className="book-btn book-btn--secondary" href="/">
-            <span>Main Academy Page</span>
+        <section className="book-payment-card" aria-label="Payment page">
+          <div className="book-payment-copy">
+            <span className="book-payment-eyebrow">Final Step · ₹299/-</span>
+            <h2>Complete Your 1:1 Orientation Payment</h2>
+            <p>
+              After picking your slot above, proceed to the official payment page to confirm your seat.
+            </p>
+          </div>
+          <a
+            className="book-btn book-btn--primary"
+            href={PAYMENT_PAGE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Proceed to Payment Page — Just ₹299/-</span>
             <span className="book-btn-arrow" aria-hidden="true">↗</span>
-          </Link>
-        </footer>
+          </a>
+        </section>
       </div>
 
       <Script src="https://link.pandaece.com/js/form_embed.js" strategy="afterInteractive" />

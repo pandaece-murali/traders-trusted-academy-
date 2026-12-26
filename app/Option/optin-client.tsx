@@ -2,16 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import FAQItem from "../faq-item";
 import { getFoilPointerProps } from "../foil-pointer";
 import HighlightReveal from "../highlight-reveal";
 import IconEntrance from "../icon-entrance";
 import PressRipple from "../press-ripple";
 import ShimmerImage from "../shimmer-image";
-
-const COURSE_REDIRECT_URL =
-  "https://walee.courses.store/937574?utm_source%3Dother%26utm_medium%3Dtutor-course-referral%26utm_campaign%3Dcourse-overview-webapp";
 
 const forYouItems = [
   "Working professionals who want a time-efficient options framework (30 mins/day) without 6 hours of chart watching.",
@@ -376,9 +373,6 @@ function StudentVideoFacade({ id, title }: { id: string; title: string }) {
 
 export default function OptinClient() {
   const [videoPlaying, setVideoPlaying] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
-  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     const elements = Array.from(document.querySelectorAll<HTMLElement>(".optin-reveal"));
@@ -417,52 +411,6 @@ export default function OptinClient() {
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);
-
-  const scrollToForm = () => {
-    const formSection = document.getElementById("optin-form");
-    if (formSection) {
-      formSection.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-    window.setTimeout(() => {
-      document.getElementById("optin-name-input")?.focus({ preventScroll: true });
-    }, 450);
-  };
-
-  const handleLeadSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (submitting) return;
-
-    const formData = new FormData(event.currentTarget);
-    const name = String(formData.get("name") ?? "").trim();
-    const phone = String(formData.get("phone") ?? "").trim();
-    const experience = String(formData.get("experience") ?? "");
-
-    setSubmitting(true);
-    setSubmitError(null);
-
-    try {
-      const response = await fetch("/api/ghl-lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, experience }),
-      });
-
-      const data = (await response.json()) as { ok?: boolean; error?: string };
-      if (!response.ok || !data.ok) {
-        setSubmitError(data.error ?? "Could not submit your request. Please try again.");
-        setSubmitting(false);
-        return;
-      }
-
-      setSubmitted(true);
-      window.setTimeout(() => {
-        window.location.assign(COURSE_REDIRECT_URL);
-      }, 250);
-    } catch {
-      setSubmitError("Network error while submitting form. Please try again.");
-      setSubmitting(false);
-    }
-  };
 
   return (
     <div className="optin-page">
@@ -544,10 +492,10 @@ export default function OptinClient() {
           </div>
 
           <div className="optin-cta-wrap optin-hero-stagger optin-hero-stagger--4">
-            <button type="button" className="optin-cta-btn" onClick={scrollToForm}>
-              <span>Reserve Your Seat &amp; Get Syllabus</span>
+            <Link className="optin-cta-btn" href="/orientation">
+              <span>Book 1:1 Call For Rule-Based Tested Option Hedging System In Just ₹299/-</span>
               <span className="optin-cta-icon" aria-hidden="true">↗</span>
-            </button>
+            </Link>
             <p className="optin-cta-note">
               Educational program · No guaranteed returns · Market risk applies
             </p>
@@ -620,8 +568,8 @@ export default function OptinClient() {
           </p>
 
           <div className="optin-cta-wrap">
-            <Link className="optin-cta-btn optin-cta-btn--teal" href="/book-now">
-              <span>Book 1:1 Call For Rule-Based Tested Option Hedging System</span>
+            <Link className="optin-cta-btn optin-cta-btn--teal" href="/orientation">
+              <span>Book 1:1 Call For Rule-Based Tested Option Hedging System In Just ₹299/-</span>
               <span aria-hidden="true">↗</span>
             </Link>
             <p className="optin-cta-note">
@@ -664,8 +612,8 @@ export default function OptinClient() {
           </div>
 
           <div className="optin-cta-wrap">
-            <Link className="optin-cta-btn" href="/book-now">
-              <span>Book 1:1 Call For Rule-Based Tested Option Hedging System</span>
+            <Link className="optin-cta-btn" href="/orientation">
+              <span>Book 1:1 Call For Rule-Based Tested Option Hedging System In Just ₹299/-</span>
               <span aria-hidden="true">↗</span>
             </Link>
           </div>
@@ -747,10 +695,10 @@ export default function OptinClient() {
           </div>
 
           <div className="optin-cta-wrap">
-            <button type="button" className="optin-cta-btn" onClick={scrollToForm}>
-              <span>Download Full 14-Module Syllabus</span>
+            <Link className="optin-cta-btn" href="/orientation">
+              <span>Book 1:1 Call For Rule-Based Tested Option Hedging System In Just ₹299/-</span>
               <span aria-hidden="true">↗</span>
-            </button>
+            </Link>
           </div>
         </div>
       </section>
@@ -785,10 +733,10 @@ export default function OptinClient() {
           </div>
 
           <div className="optin-cta-wrap">
-            <button type="button" className="optin-cta-btn optin-cta-btn--teal" onClick={scrollToForm}>
-              <span>Explore Curriculum &amp; Apply</span>
+            <Link className="optin-cta-btn optin-cta-btn--teal" href="/orientation">
+              <span>Book 1:1 Call For Rule-Based Tested Option Hedging System In Just ₹299/-</span>
               <span aria-hidden="true">↗</span>
-            </button>
+            </Link>
           </div>
         </div>
       </section>
@@ -856,10 +804,10 @@ export default function OptinClient() {
           </div>
 
           <div className="optin-cta-wrap">
-            <button type="button" className="optin-cta-btn" onClick={scrollToForm}>
-              <span>Reserve Your Seat Now</span>
+            <Link className="optin-cta-btn" href="/orientation">
+              <span>Book 1:1 Call For Rule-Based Tested Option Hedging System In Just ₹299/-</span>
               <span aria-hidden="true">↗</span>
-            </button>
+            </Link>
           </div>
         </div>
       </section>
@@ -902,10 +850,10 @@ export default function OptinClient() {
                   <span>Practical &amp; Live Focus</span>
                 </div>
               </div>
-              <button type="button" className="optin-cta-btn optin-cta-btn--teal" onClick={scrollToForm}>
-                <span>Meet the Trainer in Live Orientation</span>
+              <Link className="optin-cta-btn optin-cta-btn--teal" href="/orientation">
+                <span>Book 1:1 Call For Rule-Based Tested Option Hedging System In Just ₹299/-</span>
                 <span aria-hidden="true">↗</span>
-              </button>
+              </Link>
             </div>
           </div>
         </div>
@@ -943,127 +891,15 @@ export default function OptinClient() {
             <span className="optin-value-box-price" style={{ position: "relative", zIndex: 1 }}>₹299/-</span>
           </div>
 
-          <button
-            type="button"
+          <Link
             className="optin-cta-btn optin-value-cta"
-            onClick={scrollToForm}
+            href="/orientation"
           >
-            <span>Book Your Options Orientation — Just ₹299</span>
-          </button>
+            <span>Book 1:1 Call For Rule-Based Tested Option Hedging System In Just ₹299/-</span>
+          </Link>
 
           <p className="optin-value-urgency">Hurry — only 5 seats in a batch.</p>
           <p className="optin-value-closing">Click the button. We will see you on the other side.</p>
-        </div>
-      </section>
-
-      {/* 6. Inline Opt-In Form */}
-      <section className="optin-form-section" id="optin-form" aria-labelledby="inline-optin-title">
-        <div className="optin-container">
-          <div className="optin-inline-card optin-reveal">
-            <div className="optin-section-head" style={{ marginBottom: "24px" }}>
-              <span className="optin-eyebrow">Explore Program &amp; Curriculum</span>
-              <h2 id="inline-optin-title">Request Syllabus &amp; Call Back</h2>
-              <p>
-                Receive the detailed 14-module syllabus brochure PDF and speak with our admissions counselor.
-              </p>
-            </div>
-
-            {submitError && (
-              <div
-                role="alert"
-                style={{
-                  padding: "12px 16px",
-                  borderRadius: "10px",
-                  marginBottom: "18px",
-                  background: "rgba(255, 110, 110, 0.14)",
-                  border: "1px solid rgba(255, 110, 110, 0.45)",
-                  color: "#ffb4b4",
-                  fontSize: "14px",
-                  fontWeight: 600,
-                }}
-              >
-                {submitError}
-              </div>
-            )}
-
-            {submitted && (
-              <div
-                style={{
-                  padding: "14px 16px",
-                  borderRadius: "10px",
-                  marginBottom: "20px",
-                  background: "rgba(8, 209, 177, 0.14)",
-                  border: "1px solid rgba(8, 209, 177, 0.4)",
-                  color: "#72f4d9",
-                  fontSize: "14px",
-                  fontWeight: 600,
-                }}
-              >
-                ✓ Request received! You are being redirected to the{" "}
-                <a href={COURSE_REDIRECT_URL} style={{ color: "#ffd166", textDecoration: "underline" }}>
-                  course page
-                </a>
-                .
-              </div>
-            )}
-
-            <form className="lead-form" onSubmit={handleLeadSubmit}>
-              <div className="optin-form-row">
-                <label className="lead-field">
-                  <span className="lead-field-label">
-                    Full Name <span className="required-mark" aria-hidden="true">*</span>
-                  </span>
-                  <span className="lead-control">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <circle cx="12" cy="8" r="3.5" />
-                      <path d="M5 20c.5-3.5 3-5.5 7-5.5s6.5 2 7 5.5" />
-                    </svg>
-                    <input id="optin-name-input" name="name" type="text" placeholder="e.g. Ramesh Kumar" autoComplete="name" data-lpignore="true" required />
-                  </span>
-                </label>
-
-                <label className="lead-field">
-                  <span className="lead-field-label">
-                    Phone / WhatsApp <span className="required-mark" aria-hidden="true">*</span>
-                  </span>
-                  <span className="lead-control">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M7 3.5 10 3l2 4.5-2 1.7a15 15 0 0 0 4.8 4.8l1.7-2L21 14l-.5 3c-.2 1.1-1.2 2-2.4 2A15.5 15.5 0 0 1 5 5.9c0-1.2.9-2.2 2-2.4Z" />
-                    </svg>
-                    <input
-                      name="phone"
-                      type="tel"
-                      placeholder="10-digit WhatsApp number"
-                      autoComplete="tel"
-                      inputMode="tel"
-                      pattern="[0-9+() -]{10,}"
-                      data-lpignore="true"
-                      required
-                    />
-                  </span>
-                </label>
-              </div>
-
-              <label className="lead-field lead-experience-field">
-                <span className="lead-field-label">Trading Experience Level</span>
-                <select name="experience" defaultValue="Beginner (0-1 years)">
-                  <option>Beginner (0-1 years)</option>
-                  <option>Intermediate (1-3 years)</option>
-                  <option>Experienced Options Trader (3+ years)</option>
-                </select>
-              </label>
-
-              <button type="submit" className="optin-cta-btn" style={{ width: "100%", marginTop: "4px" }} disabled={submitting}>
-                <span>{submitting ? "Submitting..." : "Request Syllabus & Call Back"}</span>
-                <span className="optin-cta-icon" aria-hidden="true">↗</span>
-              </button>
-              <div className="optin-form-trust">
-                <span>✓ Instant Access</span>
-                <span>✓ No High-Pressure Sales</span>
-                <span>✓ Structured Guidance Only</span>
-              </div>
-            </form>
-          </div>
         </div>
       </section>
 
@@ -1097,7 +933,7 @@ export default function OptinClient() {
               <h3>Explore</h3>
               <a href="#curriculum">Curriculum <span>›</span></a>
               <a href="#gallery">Academy Gallery <span>›</span></a>
-              <a href="#optin-form">Request Syllabus <span>›</span></a>
+              <Link href="/orientation">Book 1:1 Orientation <span>›</span></Link>
               <a href="#value-stack-title">Live Orientation <span>›</span></a>
               <Link href="/book-now">Book 1:1 Call <span>›</span></Link>
               <a href="#mentor-title">Meet Bharat Sharma <span>›</span></a>
