@@ -625,10 +625,10 @@ export default function OptinClient() {
           </p>
 
           <div className="optin-cta-wrap">
-            <button type="button" className="optin-cta-btn optin-cta-btn--teal" onClick={scrollToForm}>
+            <Link className="optin-cta-btn optin-cta-btn--teal" href="/book-now">
               <span>Book 1:1 Call For Rule-Based Tested Option Hedging System</span>
               <span aria-hidden="true">↗</span>
-            </button>
+            </Link>
             <p className="optin-cta-note">
               No high-pressure sales calls · Structured educational guidance only
             </p>
@@ -669,10 +669,10 @@ export default function OptinClient() {
           </div>
 
           <div className="optin-cta-wrap">
-            <button type="button" className="optin-cta-btn" onClick={scrollToForm}>
+            <Link className="optin-cta-btn" href="/book-now">
               <span>Book 1:1 Call For Rule-Based Tested Option Hedging System</span>
               <span aria-hidden="true">↗</span>
-            </button>
+            </Link>
           </div>
         </div>
       </section>
@@ -1110,6 +1110,7 @@ export default function OptinClient() {
               <a href="#gallery">Academy Gallery <span>›</span></a>
               <a href="#optin-form">Request Syllabus <span>›</span></a>
               <a href="#value-stack-title">Live Orientation <span>›</span></a>
+              <Link href="/book-now">Book 1:1 Call <span>›</span></Link>
               <a href="#mentor-title">Meet Bharat Sharma <span>›</span></a>
               <a href="#optin-faq-title">FAQs <span>›</span></a>
               <Link href="/">Main Academy Page <span>›</span></Link>
