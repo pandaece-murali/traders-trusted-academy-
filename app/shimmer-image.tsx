@@ -5,9 +5,10 @@ import { useEffect, useRef, useState } from "react";
 type ShimmerImageProps = {
   src: string;
   alt: string;
+  loading?: "lazy" | "eager";
 };
 
-export default function ShimmerImage({ src, alt }: ShimmerImageProps) {
+export default function ShimmerImage({ src, alt, loading = "lazy" }: ShimmerImageProps) {
   const imageRef = useRef<HTMLImageElement>(null);
   const [loaded, setLoaded] = useState(false);
 
@@ -22,7 +23,7 @@ export default function ShimmerImage({ src, alt }: ShimmerImageProps) {
         src={src}
         alt={alt}
         ref={imageRef}
-        loading="eager"
+        loading={loading}
         decoding="async"
         onLoad={() => setLoaded(true)}
         onError={() => setLoaded(true)}

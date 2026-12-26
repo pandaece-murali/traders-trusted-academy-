@@ -375,15 +375,10 @@ function StudentVideoFacade({ id, title }: { id: string; title: string }) {
 }
 
 export default function OptinClient() {
-  const [mounted, setMounted] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     const elements = Array.from(document.querySelectorAll<HTMLElement>(".optin-reveal"));
@@ -1012,68 +1007,62 @@ export default function OptinClient() {
               </div>
             )}
 
-            {mounted ? (
-              <form className="lead-form" onSubmit={handleLeadSubmit}>
-                <div className="optin-form-row">
-                  <label className="lead-field">
-                    <span className="lead-field-label">
-                      Full Name <span className="required-mark" aria-hidden="true">*</span>
-                    </span>
-                    <span className="lead-control">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="12" cy="8" r="3.5" />
-                        <path d="M5 20c.5-3.5 3-5.5 7-5.5s6.5 2 7 5.5" />
-                      </svg>
-                      <input id="optin-name-input" name="name" type="text" placeholder="e.g. Ramesh Kumar" autoComplete="name" data-lpignore="true" required />
-                    </span>
-                  </label>
-
-                  <label className="lead-field">
-                    <span className="lead-field-label">
-                      Phone / WhatsApp <span className="required-mark" aria-hidden="true">*</span>
-                    </span>
-                    <span className="lead-control">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M7 3.5 10 3l2 4.5-2 1.7a15 15 0 0 0 4.8 4.8l1.7-2L21 14l-.5 3c-.2 1.1-1.2 2-2.4 2A15.5 15.5 0 0 1 5 5.9c0-1.2.9-2.2 2-2.4Z" />
-                      </svg>
-                      <input
-                        name="phone"
-                        type="tel"
-                        placeholder="10-digit WhatsApp number"
-                        autoComplete="tel"
-                        inputMode="tel"
-                        pattern="[0-9+() -]{10,}"
-                        data-lpignore="true"
-                        required
-                      />
-                    </span>
-                  </label>
-                </div>
-
-                <label className="lead-field lead-experience-field">
-                  <span className="lead-field-label">Trading Experience Level</span>
-                  <select name="experience" defaultValue="Beginner (0-1 years)">
-                    <option>Beginner (0-1 years)</option>
-                    <option>Intermediate (1-3 years)</option>
-                    <option>Experienced Options Trader (3+ years)</option>
-                  </select>
+            <form className="lead-form" onSubmit={handleLeadSubmit}>
+              <div className="optin-form-row">
+                <label className="lead-field">
+                  <span className="lead-field-label">
+                    Full Name <span className="required-mark" aria-hidden="true">*</span>
+                  </span>
+                  <span className="lead-control">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="8" r="3.5" />
+                      <path d="M5 20c.5-3.5 3-5.5 7-5.5s6.5 2 7 5.5" />
+                    </svg>
+                    <input id="optin-name-input" name="name" type="text" placeholder="e.g. Ramesh Kumar" autoComplete="name" data-lpignore="true" required />
+                  </span>
                 </label>
 
-                <button type="submit" className="optin-cta-btn" style={{ width: "100%", marginTop: "4px" }} disabled={submitting}>
-                  <span>{submitting ? "Submitting..." : "Request Syllabus & Call Back"}</span>
-                  <span className="optin-cta-icon" aria-hidden="true">↗</span>
-                </button>
-                <div className="optin-form-trust">
-                  <span>✓ Instant PDF Syllabus</span>
-                  <span>✓ No High-Pressure Sales</span>
-                  <span>✓ Structured Guidance Only</span>
-                </div>
-              </form>
-            ) : (
-              <div style={{ minHeight: "310px", display: "grid", placeItems: "center", color: "#93a9bf", fontSize: "14px" }}>
-                Loading enrollment form...
+                <label className="lead-field">
+                  <span className="lead-field-label">
+                    Phone / WhatsApp <span className="required-mark" aria-hidden="true">*</span>
+                  </span>
+                  <span className="lead-control">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 3.5 10 3l2 4.5-2 1.7a15 15 0 0 0 4.8 4.8l1.7-2L21 14l-.5 3c-.2 1.1-1.2 2-2.4 2A15.5 15.5 0 0 1 5 5.9c0-1.2.9-2.2 2-2.4Z" />
+                    </svg>
+                    <input
+                      name="phone"
+                      type="tel"
+                      placeholder="10-digit WhatsApp number"
+                      autoComplete="tel"
+                      inputMode="tel"
+                      pattern="[0-9+() -]{10,}"
+                      data-lpignore="true"
+                      required
+                    />
+                  </span>
+                </label>
               </div>
-            )}
+
+              <label className="lead-field lead-experience-field">
+                <span className="lead-field-label">Trading Experience Level</span>
+                <select name="experience" defaultValue="Beginner (0-1 years)">
+                  <option>Beginner (0-1 years)</option>
+                  <option>Intermediate (1-3 years)</option>
+                  <option>Experienced Options Trader (3+ years)</option>
+                </select>
+              </label>
+
+              <button type="submit" className="optin-cta-btn" style={{ width: "100%", marginTop: "4px" }} disabled={submitting}>
+                <span>{submitting ? "Submitting..." : "Request Syllabus & Call Back"}</span>
+                <span className="optin-cta-icon" aria-hidden="true">↗</span>
+              </button>
+              <div className="optin-form-trust">
+                <span>✓ Instant Access</span>
+                <span>✓ No High-Pressure Sales</span>
+                <span>✓ Structured Guidance Only</span>
+              </div>
+            </form>
           </div>
         </div>
       </section>

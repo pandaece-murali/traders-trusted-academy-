@@ -1552,6 +1552,17 @@
   }
 }
 
+.optin-visual-process-section,
+.optin-gallery-section,
+.optin-videos-section,
+.optin-mentor-section,
+.optin-value-section,
+.optin-form-section,
+.optin-faq-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 680px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .optin-pill-dot,
   .svg-draw-line,

@@ -89,7 +89,7 @@ export default function ThankYouPage() {
         </section>
 
         <footer className="ty-footer">
-          <Link href="/Option">← Back to Option Selling Program</Link>
+          <Link href="/option">← Back to Option Selling Program</Link>
           <span>·</span>
           <Link href="/">Main Academy Page</Link>
         </footer>
