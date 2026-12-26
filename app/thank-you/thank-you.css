@@ -1,0 +1,276 @@
+.ty-page {
+  min-height: 100svh;
+  padding: 40px 16px 64px;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 10%, rgba(8, 209, 177, 0.16), transparent 68%),
+    linear-gradient(155deg, #06211c 0%, #0b352c 55%, #07261f 100%);
+  color: #f3faf8;
+}
+
+.ty-container {
+  width: min(900px, 100%);
+  margin: 0 auto;
+}
+
+.ty-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.ty-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.ty-logo {
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+}
+
+.ty-check-wrap {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #08d1b1 0%, #50ddc1 100%);
+  color: #06211c;
+  box-shadow: 0 12px 32px rgba(8, 209, 177, 0.36), 0 0 0 8px rgba(8, 209, 177, 0.14);
+  animation: ty-pop 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ty-check-wrap svg {
+  width: 34px;
+  height: 34px;
+}
+
+@keyframes ty-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ty-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(8, 209, 177, 0.14);
+  border: 1px solid rgba(114, 244, 217, 0.35);
+  color: #72f4d9;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ty-title {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 4.2vw, 42px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  color: #f4fbf9;
+}
+
+.ty-subtitle {
+  margin: 0 auto;
+  max-width: 600px;
+  color: #b7d3cb;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.ty-steps-card {
+  padding: 30px 26px;
+  border-radius: 18px;
+  border: 1px solid rgba(114, 244, 217, 0.28);
+  background: linear-gradient(155deg, rgba(13, 62, 51, 0.92), rgba(7, 36, 30, 0.96));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+}
+
+.ty-steps-card h2 {
+  margin: 0 0 20px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: #f4fbf9;
+}
+
+.ty-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.ty-step-item {
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(114, 244, 217, 0.18);
+  background: rgba(6, 33, 28, 0.65);
+}
+
+.ty-step-num {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #ffd166;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.ty-step-item h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #f4fbf9;
+}
+
+.ty-step-item p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: #b7d3cb;
+}
+
+.ty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.ty-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 13px 26px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: transform 0.24s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.ty-btn--primary {
+  background: linear-gradient(135deg, #08d1b1 0%, #50ddc1 100%);
+  color: #06211c;
+  border: 1px solid rgba(114, 244, 217, 0.85);
+  box-shadow: 0 10px 26px rgba(8, 209, 177, 0.28), 0 0 0 0 rgba(8, 209, 177, 0.42);
+  animation: ty-btn-halo 2.8s ease-in-out infinite;
+}
+
+.ty-btn--primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: translateX(-160%);
+  animation: ty-btn-shine 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ty-btn--primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 16px 36px rgba(8, 209, 177, 0.44), 0 0 22px rgba(114, 244, 217, 0.32);
+}
+
+.ty-btn--secondary {
+  background: rgba(11, 53, 44, 0.85);
+  color: #dff5ef;
+  border: 1px solid rgba(114, 244, 217, 0.32);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+}
+
+.ty-btn--secondary:hover {
+  transform: translateY(-2px);
+  border-color: rgba(114, 244, 217, 0.72);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+}
+
+.ty-btn-arrow {
+  display: inline-flex;
+  transition: transform 0.24s ease;
+}
+
+.ty-btn:hover .ty-btn-arrow {
+  transform: translate(2px, -2px);
+}
+
+@keyframes ty-btn-halo {
+  0%, 100% {
+    box-shadow: 0 10px 26px rgba(8, 209, 177, 0.28), 0 0 0 0 rgba(8, 209, 177, 0.42);
+  }
+  50% {
+    box-shadow: 0 12px 32px rgba(8, 209, 177, 0.4), 0 0 0 8px rgba(8, 209, 177, 0);
+  }
+}
+
+@keyframes ty-btn-shine {
+  0%, 58% { transform: translateX(-160%); }
+  100% { transform: translateX(280%); }
+}
+
+.ty-footer {
+  margin-top: 26px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #9dc2b8;
+}
+
+.ty-footer a {
+  color: #72f4d9;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ty-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 780px) {
+  .ty-steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .ty-page {
+    padding: 24px 12px 48px;
+  }
+
+  .ty-steps-card {
+    padding: 22px 18px;
+  }
+
+  .ty-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ty-check-wrap,
+  .ty-btn--primary,
+  .ty-btn--primary::after {
+    animation: none;
+  }
+}

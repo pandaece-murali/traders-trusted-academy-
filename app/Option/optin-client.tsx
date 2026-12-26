@@ -626,7 +626,7 @@ export default function OptinClient() {
 
           <div className="optin-cta-wrap">
             <button type="button" className="optin-cta-btn optin-cta-btn--teal" onClick={scrollToForm}>
-              <span>Book 1:1 Rule-Based Option Hedging System</span>
+              <span>Book 1:1 Call For Rule-Based Tested Option Hedging System</span>
               <span aria-hidden="true">↗</span>
             </button>
             <p className="optin-cta-note">
@@ -670,7 +670,7 @@ export default function OptinClient() {
 
           <div className="optin-cta-wrap">
             <button type="button" className="optin-cta-btn" onClick={scrollToForm}>
-              <span>Book 1:1 Rule-Based Option Hedging System</span>
+              <span>Book 1:1 Call For Rule-Based Tested Option Hedging System</span>
               <span aria-hidden="true">↗</span>
             </button>
           </div>
