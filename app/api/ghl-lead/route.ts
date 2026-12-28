@@ -5,6 +5,9 @@ interface LeadPayload {
   email?: string;
   phone?: string;
   experience?: string;
+  capital?: string;
+  losses?: string;
+  capitalConfirmed?: boolean;
 }
 
 function splitName(fullName: string) {
@@ -37,11 +40,26 @@ export async function POST(request: Request) {
   const email = body.email?.trim() ?? "";
   const phone = body.phone?.trim() ?? "";
   const experience = body.experience?.trim() ?? "Beginner (0-1 years)";
+  const capital = body.capital?.trim() ?? "";
+  const losses = body.losses?.trim() ?? "";
+  const capitalConfirmed = body.capitalConfirmed === true;
 
   if (!name || !phone) {
     return NextResponse.json(
       { ok: false, error: "Name and phone number are required." },
       { status: 400 }
+    );
+  }
+
+  if (
+    !capitalConfirmed ||
+    !["150k-3lakh", "3-5lakh", "above-5lakh"].includes(capital) ||
+    !experience ||
+    !losses
+  ) {
+    return NextResponse.json(
+      { ok: false, error: "Applicants must confirm at least ₹1.5 lakh in available capital to submit." },
+      { status: 403 }
     );
   }
 
@@ -60,6 +78,7 @@ export async function POST(request: Request) {
     "option-selling-program",
     "tta-option-page",
     slugTag("experience", experience),
+    slugTag("capital", capital),
   ].filter(Boolean);
 
   const ghlApiKey = process.env.GHL_API_KEY;
@@ -120,6 +139,8 @@ export async function POST(request: Request) {
       if (contactId) {
         const noteBody = [
           `Trading Experience: ${experience}`,
+          `Available Capital to Start: ${capital}`,
+          `Trading Losses So Far: ${losses}`,
           "Source: Traders Trusted Academy - Option Page",
         ].join("\n");
 
@@ -157,6 +178,9 @@ export async function POST(request: Request) {
           email: email || undefined,
           phone,
           experience,
+          capital,
+          losses,
+          capitalConfirmed,
           tags,
           source: "Traders Trusted Academy - Option Page",
           submittedAt: new Date().toISOString(),

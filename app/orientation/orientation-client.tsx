@@ -20,6 +20,14 @@ export default function OrientationClient() {
     const name = String(formData.get("name") ?? "").trim();
     const phone = String(formData.get("phone") ?? "").trim();
     const experience = String(formData.get("experience") ?? "");
+    const capital = String(formData.get("capital") ?? "");
+    const losses = String(formData.get("losses") ?? "");
+    const capitalConfirmed = formData.get("capitalConfirmed") === "on";
+
+    if (!capitalConfirmed || capital === "below-150k") {
+      setSubmitError("This program is currently available to applicants with at least ₹1.5 lakh in available capital.");
+      return;
+    }
 
     setSubmitting(true);
     setSubmitError(null);
@@ -28,7 +36,7 @@ export default function OrientationClient() {
       const response = await fetch("/api/ghl-lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, experience }),
+        body: JSON.stringify({ name, phone, experience, capital, losses, capitalConfirmed }),
       });
 
       const data = (await response.json()) as { ok?: boolean; error?: string };
@@ -157,12 +165,42 @@ export default function OrientationClient() {
               </label>
 
               <label className="ori-field">
-                <span>Trading Experience Level</span>
-                <select name="experience" defaultValue="Beginner (0-1 years)">
+                <span>Trading Experience Level *</span>
+                <select name="experience" defaultValue="" required>
+                  <option value="" disabled>Select your experience</option>
                   <option>Beginner (0-1 years)</option>
                   <option>Intermediate (1-3 years)</option>
                   <option>Experienced Options Trader (3+ years)</option>
                 </select>
+              </label>
+
+              <label className="ori-field">
+                <span>Available Capital to Start *</span>
+                <select name="capital" defaultValue="" required>
+                  <option value="" disabled>Select available capital</option>
+                  <option value="below-150k">Below ₹1.5 lakh</option>
+                  <option value="150k-3lakh">₹1.5 lakh – ₹3 lakh</option>
+                  <option value="3-5lakh">₹3 lakh – ₹5 lakh</option>
+                  <option value="above-5lakh">Above ₹5 lakh</option>
+                </select>
+              </label>
+
+              <label className="ori-field">
+                <span>Trading Losses So Far *</span>
+                <select name="losses" defaultValue="" required>
+                  <option value="" disabled>Select an option</option>
+                  <option>No losses so far</option>
+                  <option>Below ₹50,000</option>
+                  <option>₹50,000 – ₹1.5 lakh</option>
+                  <option>₹1.5 lakh – ₹5 lakh</option>
+                  <option>Above ₹5 lakh</option>
+                  <option>Prefer not to say</option>
+                </select>
+              </label>
+
+              <label className="ori-eligibility-check">
+                <input type="checkbox" name="capitalConfirmed" required />
+                <span>I confirm that I have at least ₹1.5 lakh in available capital to start. *</span>
               </label>
 
               <button type="submit" className="ori-cta-btn ori-cta-btn--full" disabled={submitting}>
@@ -182,7 +220,7 @@ export default function OrientationClient() {
         </section>
 
         <footer className="ori-footer">
-          <Link href="/option">← Option Selling Program</Link>
+          <Link href="/Best_Option_Trading_Course">← Option Selling Program</Link>
           <span>·</span>
           <Link href="/">Main Academy Page</Link>
         </footer>

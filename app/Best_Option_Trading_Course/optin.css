@@ -1079,8 +1079,8 @@
 
 .optin-video-play {
   position: absolute;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%);
+  inset: 0;
+  margin: auto;
   width: 54px;
   height: 54px;
   border-radius: 50%;
@@ -1093,7 +1093,7 @@
 }
 
 .optin-video-facade:hover .optin-video-play {
-  transform: translate(-50%, -50%) scale(1.1);
+  transform: scale(1.1);
 }
 
 /* Below-the-fold rendering optimization */
@@ -1438,6 +1438,7 @@
   font-weight: 600;
 }
 
+
 .optin-faq-section {
   padding: 48px 0 56px;
   background: #07261f;
@@ -1513,6 +1514,16 @@
 @media (max-width: 560px) {
   .optin-hero {
     padding: 20px 0 52px;
+  }
+
+  .optin-video-play {
+    width: 72px;
+    height: 72px;
+  }
+
+  .optin-video-play svg {
+    width: 28px;
+    height: 28px;
   }
 
   .optin-who-section,

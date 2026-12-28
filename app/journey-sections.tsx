@@ -189,26 +189,6 @@ export default function JourneySections() {
               <h3>Campus &amp; Location</h3>
               <strong>Traders Trusted Academy</strong>
               <p>Krishna Nagar Colony, Alambagh, Lucknow, Uttar Pradesh, India</p>
-              <a className="map-link" href="https://maps.google.com/?q=Traders+Trusted+Academy,+Krishna+Nagar+Colony,+Alambagh,+Lucknow,+Uttar+Pradesh,+India" target="_blank" rel="noreferrer">Open on Google Maps <span>↗</span></a>
-              <a className="footer-whatsapp" href="https://wa.me/919559421062?text=I%20want%20to%20join%20course" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><small>WhatsApp: +91 9559421062</small></a>
-            </div>
-            <div className="footer-app-block">
-              <h3>Mobile App &amp; Learning</h3>
-              <p>Access live class recordings, trading journals, and mentorship webinars right from your smartphone.</p>
-              <span className="play-store-badge">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.4 2.8 14 12 3.4 21.2c-.3-.3-.4-.7-.4-1.2V4c0-.5.1-.9.4-1.2Z"/><path fill="#4285f4" d="m14 12 3.2-2.8 3.1 1.8c1 .6 1 1.5 0 2.1l-3.1 1.8L14 12Z"/><path fill="#fbbc04" d="m3.4 2.8 13.8 6.4L14 12 3.4 2.8Z"/><path fill="#ea4335" d="M3.4 21.2 14 12l3.2 2.8-13.8 6.4Z"/></svg>
-                <span><small>Download on</small><strong>Google Play Store</strong></span>
-              </span>
-              <h4>Connect With Us Across Official Channels</h4>
-              <div className="social-list">
-                <a href="https://www.facebook.com/TradersTrustedAcademy" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2v2.3H7.6V13h2.7v8h3.1Z" fill="currentColor"/></svg>Facebook</a>
-                <a href="https://www.instagram.com/traderstrustedacademy/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="instagram-mark" x1="3" y1="21" x2="21" y2="3" gradientUnits="userSpaceOnUse"><stop stopColor="#feda75"/><stop offset=".35" stopColor="#fa7e1e"/><stop offset=".65" stopColor="#d62976"/><stop offset="1" stopColor="#4f5bd5"/></linearGradient></defs><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="url(#instagram-mark)" strokeWidth="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="url(#instagram-mark)" strokeWidth="2"/><circle cx="17.6" cy="6.7" r="1.2" fill="#d62976"/></svg>Instagram</a>
-                <a href="https://t.me/traderstrustedacademyNo1" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.5 3.4-3.3 16c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L5.7 12.9.8 11.4c-1.1-.3-1.1-1.1.2-1.6l19.1-7.4c.9-.3 1.7.2 1.4 1Z" fill="currentColor"/></svg>Telegram</a>
-                <a href="https://wa.me/919559421062?text=I%20want%20to%20join%20course" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.7a8 8 0 0 1-11.8 7l-4.2 1.1 1.1-4A8 8 0 1 1 20 11.7Z" fill="none" stroke="currentColor" strokeWidth="1.8"/><path d="M9 8.3c.3-.5.6-.5.9-.5l.6 1.5c.1.3 0 .5-.2.7l-.5.5c.6 1.2 1.5 2 2.7 2.6l.5-.6c.2-.2.4-.3.7-.2l1.5.7c.3.1.4.3.3.6-.2 1-1 1.6-2 1.6-2.4 0-5.8-3.2-5.8-5.7 0-.5.5-1 1.3-1.2Z" fill="currentColor"/></svg>WhatsApp</a>
-                <a href="https://www.youtube.com/@traderstrustedacademy4all" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.4V8.6l6 3.4-6 3.4Z" fill="currentColor"/></svg>YouTube</a>
-                <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.4" fill="none" stroke="currentColor" strokeWidth="1.8"/><path d="M9 5h6M10 18.5h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>Mobile App</span>
-                <a href="https://maps.google.com/?q=Traders+Trusted+Academy,+Lucknow,+India" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/></svg>Google Map</a>
-              </div>
             </div>
           </div>
           <div className="footer-disclosures">

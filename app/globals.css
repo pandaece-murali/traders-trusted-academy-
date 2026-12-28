@@ -710,7 +710,7 @@ h1 em { color: #8ac8ff; font-style: normal; }
 .next-step-orbit { position: absolute; width: 480px; height: 480px; left: calc(50% - 240px); bottom: -415px; border: 1px solid rgba(8,209,177,.17); border-radius: 50%; box-shadow: 0 0 0 25px rgba(8,209,177,.025), 0 0 0 53px rgba(8,209,177,.02); }
 
 .academy-footer { padding: 54px 28px 20px; color: #c2cdd5; background: #0b1724; }
-.footer-main-grid { display: grid; grid-template-columns: 1.3fr .8fr 1fr 1fr; gap: 35px; padding-bottom: 35px; }
+.footer-main-grid { display: grid; grid-template-columns: 1.3fr .8fr 1fr; gap: 35px; padding-bottom: 35px; }
 .footer-brand { margin-bottom: 17px; }
 .footer-brand-block > p, .footer-contact-block > p, .footer-app-block > p { margin: 0 0 13px; color: #93a4b1; font-size: 12.65px; line-height: 1.7; }
 .footer-rating { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; color: #95a8b3; font-size: 11.38px; }
