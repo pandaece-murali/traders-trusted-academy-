@@ -3,12 +3,12 @@
 import ShimmerImage from "./shimmer-image";
 
 const academyMoments = [
-  { title: "Workshop session", src: "https://traderstrustedacademy.org/main1.png" },
-  { title: "Trading setup", src: "https://traderstrustedacademy.org/2nd.png" },
-  { title: "Female analyst", src: "https://traderstrustedacademy.org/side2.png" },
-  { title: "Trading journal", src: "https://traderstrustedacademy.org/down1.png" },
-  { title: "Group celebration", src: "https://traderstrustedacademy.org/down2.png" },
-  { title: "Certificate", src: "https://traderstrustedacademy.org/down3.png" },
+  { title: "28 Dec 2026 • Net +₹3,353.43", src: "/images/academy/pnl-28-dec.jpg" },
+  { title: "22–28 Dec 2026 • Net +₹11,850.47", src: "/images/academy/pnl-22-28-dec.jpg" },
+  { title: "18–28 Dec 2026 • Net +₹6,094.74", src: "/images/academy/pnl-18-28-dec.jpg" },
+  { title: "14–28 Dec 2026 • Net +₹10,889.22", src: "/images/academy/pnl-14-28-dec.jpg" },
+  { title: "01–28 Dec 2026 • Net +₹49,070.48", src: "/images/academy/pnl-01-28-dec.jpg" },
+  { title: "01 Jan–28 Dec 2026 • Net +₹8,256.60", src: "/images/academy/pnl-jan-dec.jpg" },
 ];
 
 export default function AcademyGallerySection() {
@@ -28,7 +28,10 @@ export default function AcademyGallerySection() {
           {academyMoments.map((moment) => (
             <figure className="academy-moment" key={moment.src}>
               <ShimmerImage src={moment.src} alt={moment.title} />
-              <figcaption><span>{moment.title}</span><span className="gallery-arrow" aria-hidden="true">↗</span></figcaption>
+              <figcaption style={{ background: "#ffffff", color: "#0b2239", border: "1px solid rgba(8, 209, 177, 0.45)" }}>
+                <span style={{ color: "#0b2239", fontWeight: 700 }}>{moment.title}</span>
+                <span className="gallery-arrow" aria-hidden="true" style={{ color: "#087c6d", borderColor: "rgba(8, 124, 109, 0.35)" }}>↗</span>
+              </figcaption>
             </figure>
           ))}
         </div>
