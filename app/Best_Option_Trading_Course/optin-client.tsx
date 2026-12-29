@@ -876,7 +876,7 @@ export default function OptinClient() {
       </section>
 
       {/* 8. Footer — Same as Home Page */}
-      <footer className="academy-footer">
+      <footer className="academy-footer optin-footer">
         <div className="journey-inner">
           <div className="footer-main-grid">
             <div className="footer-brand-block">
@@ -894,7 +894,7 @@ export default function OptinClient() {
               <Link href="/book-now">Book 1:1 Call <span>›</span></Link>
               <a href="#mentor-title">Meet Bharat Sharma <span>›</span></a>
               <a href="#optin-faq-title">FAQs <span>›</span></a>
-              <Link href="/">Main Academy Page <span>›</span></Link>
+              <Link href="/" className="footer-home-link" aria-label="Best Options Trading Program in Lucknow" />
             </div>
             <div className="footer-contact-block">
               <h3>Campus &amp; Location</h3>

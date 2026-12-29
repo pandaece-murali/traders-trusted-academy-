@@ -3401,6 +3401,7 @@ body :is(.button, .header-cta, .next-step-actions a, .download-button, .bottom-p
 .academy-footer .footer-disclosures strong { color: #f4fbf8 !important; }
 .academy-footer .footer-legal { color: #eaf7f2 !important; }
 .academy-footer .footer-legal > div { gap: 15px 20px; }
+.optin-footer .footer-main-grid { grid-template-columns: 1.35fr .8fr 1.05fr; }
 @media (max-width: 980px) {
   .academy-footer .footer-main-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
