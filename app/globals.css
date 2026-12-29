@@ -711,6 +711,7 @@ h1 em { color: #8ac8ff; font-style: normal; }
 
 .academy-footer { padding: 54px 28px 20px; color: #c2cdd5; background: #0b1724; }
 .footer-main-grid { display: grid; grid-template-columns: 1.3fr .8fr 1fr; gap: 35px; padding-bottom: 35px; }
+.academy-footer .footer-main-grid { grid-template-columns: 1.35fr .8fr 1.05fr 1fr; gap: clamp(22px, 3vw, 42px); }
 .footer-brand { margin-bottom: 17px; }
 .footer-brand-block > p, .footer-contact-block > p, .footer-app-block > p { margin: 0 0 13px; color: #93a4b1; font-size: 12.65px; line-height: 1.7; }
 .footer-rating { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; color: #95a8b3; font-size: 11.38px; }
@@ -744,7 +745,7 @@ h1 em { color: #8ac8ff; font-style: normal; }
 
 @media (max-width: 980px) {
   .schedule-layout { grid-template-columns: minmax(220px, .72fr) minmax(0, 1.28fr); gap: 28px; }
-  .footer-main-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .academy-footer .footer-main-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .video-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 }
 @media (max-width: 760px) {
@@ -1109,7 +1110,7 @@ body { font-size: 17px; }
   .faq-question { font-size: 14.3px; }
   .faq-answer p { padding-right: 18px; padding-left: 48px; font-size: 12.65px; }
   .faq-item.is-open .faq-answer p { padding-bottom: 14px; }
-  .footer-main-grid { grid-template-columns: 1fr; gap: 25px; }
+  .academy-footer .footer-main-grid { grid-template-columns: 1fr; gap: 25px; }
   .footer-legal { align-items: flex-start; flex-direction: column; }
   .footer-legal > div { gap: 10px 14px; }
 }
@@ -3368,7 +3369,43 @@ body :is(.button, .header-cta, .next-step-actions a, .download-button, .bottom-p
 .next-step-inner { border-radius: 24px; border-color: rgba(166,240,216,.25); background: linear-gradient(145deg, rgba(15,72,68,.48), rgba(8,45,53,.5)); box-shadow: 0 24px 70px rgba(0,20,25,.24); }
 .instructor-stats > div { padding: 10px 12px; border: 1px solid rgba(8,124,109,.13); border-radius: 12px; background: rgba(8,124,109,.055); }
 .footer-main-grid { gap: clamp(22px, 3vw, 42px); }
+.academy-footer { padding: 54px 28px 24px; border-top: 1px solid rgba(166,240,216,.2); }
+.academy-footer .footer-main-grid { padding-bottom: 42px; }
+.academy-footer .footer-brand-block > p,
+.academy-footer .footer-contact-block > p,
+.academy-footer .footer-app-block > p { color: #eaf7f2 !important; }
+.academy-footer .footer-contact-block > strong,
+.academy-footer .footer-contact-block h3,
+.academy-footer .footer-nav-block h3,
+.academy-footer .footer-app-block h3,
+.academy-footer .footer-app-block h4 { color: #f4fbf8 !important; }
+.academy-footer .footer-nav-block > a { color: #f4fbf8 !important; }
+.academy-footer .footer-nav-block > a span,
+.academy-footer .footer-contact-block .map-link { color: #a6f0d8 !important; }
+.academy-footer .footer-whatsapp { display: block; padding: 12px 14px; border: 1px solid rgba(166,240,216,.25); border-radius: 7px; background: #0b5148; }
+.academy-footer .footer-whatsapp span { color: #a6f0d8 !important; }
+.academy-footer .footer-whatsapp small { color: #d2e9e1 !important; }
+.academy-footer .play-store-badge { min-width: 0; padding: 10px 14px; border-radius: 7px; }
+.academy-footer .social-list { gap: 7px; }
+.academy-footer .social-list > * { padding: 9px 12px; border-color: rgba(166,240,216,.2); border-radius: 12px; color: #f4fbf8 !important; background: #0b5148; font-size: 12px; }
+.academy-footer .social-list svg { width: 17px; height: 17px; flex: 0 0 17px; }
+.academy-footer .social-list > :nth-child(1) svg { color: #1877f2; }
+.academy-footer .social-list > :nth-child(2) svg { color: #e4405f; }
+.academy-footer .social-list > :nth-child(3) svg { color: #2aabee; }
+.academy-footer .social-list > :nth-child(4) svg { color: #25d366; }
+.academy-footer .social-list > :nth-child(5) svg { color: #ff0000; }
+.academy-footer .social-list > :nth-child(6) svg { color: #4285f4; }
+.academy-footer .social-list > :nth-child(7) svg { color: #34a853; }
+.academy-footer .footer-disclosures { padding: 17px 0; border-color: rgba(234,247,242,.8); }
+.academy-footer .footer-disclosures p { color: #eaf7f2 !important; }
+.academy-footer .footer-disclosures strong { color: #f4fbf8 !important; }
+.academy-footer .footer-legal { color: #eaf7f2 !important; }
+.academy-footer .footer-legal > div { gap: 15px 20px; }
+@media (max-width: 980px) {
+  .academy-footer .footer-main-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 680px) {
+  .academy-footer .footer-main-grid { grid-template-columns: 1fr; }
   .philosophy-section,
   .learning-section,
   .academy-gallery,
