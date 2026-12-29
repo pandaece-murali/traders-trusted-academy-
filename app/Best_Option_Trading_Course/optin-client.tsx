@@ -894,7 +894,7 @@ export default function OptinClient() {
               <Link href="/book-now">Book 1:1 Call <span>›</span></Link>
               <a href="#mentor-title">Meet Bharat Sharma <span>›</span></a>
               <a href="#optin-faq-title">FAQs <span>›</span></a>
-              <Link href="/" className="footer-home-link" aria-label="Best Options Trading Program in Lucknow" />
+              <Link href="/" className="footer-home-link" aria-label="Best Options Trading Program in Lucknow">Best Options Trading Program in Lucknow</Link>
             </div>
             <div className="footer-contact-block">
               <h3>Campus &amp; Location</h3>
