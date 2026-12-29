@@ -163,9 +163,16 @@ export default function SyllabusSection() {
   const requestSyllabus = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
-    const name = String(formData.get("name") ?? "");
-    const phone = String(formData.get("phone") ?? "");
-    const experience = String(formData.get("experience") ?? "");
+    const name = String(formData.get("name") ?? "").trim();
+    const phone = String(formData.get("phone") ?? "").trim();
+    const experience = String(formData.get("experience") ?? "").trim();
+
+    fetch("/api/ghl-lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, phone, experience, formType: "syllabus" }),
+    }).catch((err) => console.warn("GHL lead sync failed:", err));
+
     const message = `Hi, I would like the detailed options syllabus and a callback.\nName: ${name}\nPhone: ${phone}\nTrading experience: ${experience}`;
     window.open(`https://wa.me/919559421062?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
 

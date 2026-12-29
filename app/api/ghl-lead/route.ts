@@ -8,6 +8,7 @@ interface LeadPayload {
   capital?: string;
   losses?: string;
   capitalConfirmed?: boolean;
+  formType?: string;
 }
 
 function splitName(fullName: string) {
@@ -43,6 +44,7 @@ export async function POST(request: Request) {
   const capital = body.capital?.trim() ?? "";
   const losses = body.losses?.trim() ?? "";
   const capitalConfirmed = body.capitalConfirmed === true;
+  const isSyllabusForm = body.formType === "syllabus";
 
   if (!name || !phone) {
     return NextResponse.json(
@@ -52,10 +54,11 @@ export async function POST(request: Request) {
   }
 
   if (
-    !capitalConfirmed ||
-    !["150k-3lakh", "3-5lakh", "above-5lakh"].includes(capital) ||
-    !experience ||
-    !losses
+    !isSyllabusForm &&
+    (!capitalConfirmed ||
+      !["150k-3lakh", "3-5lakh", "above-5lakh"].includes(capital) ||
+      !experience ||
+      !losses)
   ) {
     return NextResponse.json(
       { ok: false, error: "Applicants must confirm at least ₹1.5 lakh in available capital to submit." },
@@ -75,10 +78,10 @@ export async function POST(request: Request) {
 
   const { firstName, lastName } = splitName(name);
   const tags = [
-    "option-selling-program",
-    "tta-option-page",
-    slugTag("experience", experience),
-    slugTag("capital", capital),
+    ...(isSyllabusForm
+      ? ["tta website-options education"]
+      : ["option-selling-program", "tta-option-page"]),
+    
   ].filter(Boolean);
 
   const ghlApiKey = process.env.GHL_API_KEY;
@@ -89,14 +92,23 @@ export async function POST(request: Request) {
 
   if (ghlApiKey && ghlLocationId) {
     try {
+      const customFields = [
+        experience ? { key: "trading_experience", field_value: experience } : null,
+        capital ? { key: "available_capital_to_start", field_value: capital } : null,
+        losses ? { key: "trading_losses_so_far", field_value: losses } : null,
+      ].filter(Boolean);
+
       const contactPayload: Record<string, unknown> = {
         locationId: ghlLocationId,
         firstName,
         lastName,
         name,
         phone,
-        source: "Traders Trusted Academy - Option Page",
+        source: isSyllabusForm
+          ? "Traders Trusted Academy - Syllabus Form"
+          : "Traders Trusted Academy - Option Page",
         tags,
+        customFields,
       };
       if (email) {
         contactPayload.email = email;
