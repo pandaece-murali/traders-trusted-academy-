@@ -405,6 +405,18 @@ export default function OptinClient() {
   return (
     <div className="optin-page">
       <div className="optin-scroll-progress" aria-hidden="true" />
+      <div className="optin-fixed-top-cta" role="region" aria-label="Quick booking bar">
+        <div className="optin-fixed-cta-inner">
+          <div className="optin-fixed-cta-copy">
+            <span className="optin-fixed-dot" aria-hidden="true" />
+            <span>Admission Open · Only 5 Students Per Batch</span>
+          </div>
+          <Link className="optin-fixed-cta-btn" href="/orientation#ori-form">
+            <span>Book 1:1 Call @ ₹299/-</span>
+            <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+      </div>
       <HighlightReveal />
       <IconEntrance />
       <PressRipple />
@@ -909,6 +921,21 @@ export default function OptinClient() {
           <div className="footer-legal"><span>© 2026 Traders Trusted Academy. All rights reserved.</span><div><span>Privacy Policy</span><span>Terms of Education</span><span>Refund Policy</span><span>Risk Disclosure</span></div></div>
         </div>
       </footer>
+
+      <div className="optin-fixed-bottom-cta" role="region" aria-label="Offer booking bar">
+        <div className="optin-fixed-cta-inner">
+          <div className="optin-fixed-bottom-copy">
+            <strong>Rule-Based Option Hedging 1:1 Call</strong>
+            <span>
+              <s>₹10,000</s> <b>₹299/-</b> · Only 5 seats per batch
+            </span>
+          </div>
+          <Link className="optin-fixed-cta-btn" href="/orientation#ori-form">
+            <span>Book Now in ₹299/-</span>
+            <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+      </div>
 
     </div>
   );
