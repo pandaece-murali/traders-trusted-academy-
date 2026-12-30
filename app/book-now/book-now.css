@@ -20,17 +20,93 @@
   margin-bottom: 28px;
 }
 
-.book-brand {
+.book-video-wrap {
+  width: min(760px, 100%);
+  margin: 0 auto 22px;
+}
+
+.book-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(114, 244, 217, 0.34);
+  background: #041713;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+}
+
+.book-video-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.book-video-poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #041713;
+  cursor: pointer;
+}
+
+.book-video-img {
+  object-fit: cover;
+  object-position: center 28%;
+  transition: transform 0.35s ease;
+}
+
+.book-video-poster:hover .book-video-img {
+  transform: scale(1.03);
+}
+
+.book-video-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 20px 24px;
+  align-items: flex-end;
+  background: linear-gradient(180deg, rgba(4, 23, 19, 0.04) 0%, rgba(4, 23, 19, 0.12) 55%, rgba(4, 23, 19, 0.86) 100%);
+}
+
+.book-play-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 18px;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #08d1b1 0%, #50ddc1 100%);
+  color: #06211c;
+  box-shadow: 0 10px 24px rgba(8, 209, 177, 0.42);
+  transition: transform 0.24s ease;
 }
 
-.book-logo {
-  width: 150px;
-  height: auto;
-  object-fit: contain;
+.book-video-poster:hover .book-play-btn {
+  transform: scale(1.08);
+}
+
+.book-video-label {
+  padding: 10px 16px;
+  margin-bottom: 6px;
+  border-radius: 999px;
+  background: rgba(4, 23, 19, 0.8);
+  border: 1px solid rgba(114, 244, 217, 0.35);
+  color: #f4fbf9;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: left;
+  backdrop-filter: blur(6px);
 }
 
 .book-eyebrow {
