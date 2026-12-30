@@ -230,12 +230,6 @@ export default function OrientationClient() {
             </form>
           </div>
         </section>
-
-        <footer className="ori-footer">
-          <Link href="/Best_Option_Trading_Course">← Option Selling Program</Link>
-          <span>·</span>
-          <Link href="/">Main Academy Page</Link>
-        </footer>
       </div>
     </main>
   );
