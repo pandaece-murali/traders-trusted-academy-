@@ -362,8 +362,79 @@ function StudentVideoFacade({ id, title }: { id: string; title: string }) {
   );
 }
 
+const legalPolicies: Record<string, { title: string; updated: string; paragraphs: string[] }> = {
+  "Privacy Policy": {
+    title: "Privacy Policy",
+    updated: "Effective Date: 30 December 2026",
+    paragraphs: [
+      "1. Introduction — Traders Trusted Academy (\"we\", \"our\", or \"us\") respects your privacy and is committed to protecting the personal information you provide through our website. This Privacy Policy explains how we collect, use and protect information when you visit our website, enquire about our educational programs, book a 1:1 consultation or enrol in our options trading education program. Website: https://www.traderstrustedacademy.org/",
+      "2. Information We Collect — When you interact with our website or educational services, we may collect information that you voluntarily provide, including: Name, Mobile number, Email address, Course enquiry details, Consultation booking information, and Payment transaction details. We may also collect basic technical information relating to website visits and usage where applicable.",
+      "3. How We Use Your Information — Your information may be used to: Respond to course enquiries; Process educational program registrations; Coordinate 1:1 consultation bookings; Share course information and learning-related updates; Communicate about educational sessions; Provide customer support; Maintain payment and registration records; and Improve our website and educational services.",
+      "4. Payment Information — Payments for educational services and consultation bookings may be processed through third-party payment providers. Payment processing is subject to the respective provider's privacy and security policies.",
+      "5. Sharing of Information — We do not sell or rent personal information. Information may be shared with relevant service providers where necessary to process payments, manage registrations, communicate with students or provide educational services.",
+      "6. Data Security — We take reasonable measures to protect personal information against unauthorized access, misuse, alteration or disclosure. However, no internet-based transmission or storage system can be guaranteed to be completely secure.",
+      "7. Data Retention — Personal information may be retained for as long as reasonably necessary to manage enquiries, educational registrations, transactions and applicable legal requirements.",
+      "8. Your Privacy Rights — Subject to applicable laws, you may request access to, correction of or deletion of your personal information, or withdraw consent where applicable.",
+      "9. Third-Party Websites — Our website may contain links to external websites and payment platforms. We are not responsible for the privacy policies or practices of those third-party services.",
+      "10. Changes to This Policy — We may update this Privacy Policy from time to time. Updated versions will be published on our website.",
+      "11. Contact Information — For privacy-related enquiries, please contact Traders Trusted Academy through the Contact section of our official website. Website: https://www.traderstrustedacademy.org/ | Address: Krishna Nagar Colony, Alambagh, Lucknow, Uttar Pradesh, India.",
+    ],
+  },
+  "Terms of Education": {
+    title: "Terms of Education",
+    updated: "Effective Date: 30 December 2026",
+    paragraphs: [
+      "1. Acceptance of Terms — By accessing the Traders Trusted Academy website, booking a consultation or enrolling in an educational program, you agree to these Terms of Education.",
+      "2. About Our Educational Programs — Traders Trusted Academy provides structured financial market education, with a focus on options trading, option selling, hedging, technical analysis and risk management. Technical Analysis: Secrets of Candlesticks, Elliott Wave, Liquidity Concept, Institutional Entry Modules, Volume Spread Analysis, Order Flow. Options Trading: Credit Spreads, Hedging Techniques, Iron Condors, Strike Selection, Theta and Time Decay, Trade Adjustments, Position Sizing, Capital Protection.",
+      "3. Educational Purpose Only — All courses, learning materials, live sessions, market demonstrations and case studies are provided strictly for educational and informational purposes. Traders Trusted Academy is an independent educational mentorship provider. We do not provide SEBI-registered stock advisory services, buy/sell tips, portfolio management or personalized financial investment advice through this educational program.",
+      "4. Consultation and Registration — The website advertises a 1:1 consultation booking for ₹299. Students are responsible for reviewing the consultation details and applicable payment information before completing a booking. Course enrolment and consultation bookings are subject to confirmation through the academy's official communication channels.",
+      "5. Learning Materials and Course Access — Depending on the educational program, learning resources include: Structured video modules; PDF rule sheets; Position sizing Excel calculators; Risk management templates; Educational case study archives; Live interactive review sessions; and Trade journaling and mentor feedback. The website advertises lifetime access to structured learning materials. Access is subject to the availability of the relevant course and learning platform.",
+      "6. Student Responsibilities — Students are expected to: Provide accurate registration information; Participate responsibly in educational sessions; Use learning materials for personal educational purposes; Understand the risks associated with derivatives trading; and Make independent trading and financial decisions.",
+      "7. Intellectual Property — All educational content, course videos, presentations, PDFs, calculators, templates, branding and other learning materials are protected by applicable intellectual property laws. Students may not reproduce, redistribute, resell, publish or commercially exploit these materials without prior written permission.",
+      "8. No Guarantee of Results — Completion of an educational program does not guarantee trading profits, financial returns or a specific level of trading performance. Individual learning outcomes depend on understanding, practice, discipline and personal application. Past performance and historical case studies do not guarantee future results.",
+      "9. Limitation of Responsibility — Students remain responsible for their independent trading decisions and associated financial outcomes. Traders Trusted Academy does not guarantee market outcomes or accept responsibility for trading losses resulting from independent market participation, subject to applicable law. Nothing in these terms excludes liability that cannot legally be excluded.",
+      "10. Changes to Educational Programs — Course content, learning schedules and educational arrangements may be updated when necessary. Relevant changes will be communicated through appropriate academy communication channels.",
+      "11. Governing Law — These terms are governed by the applicable laws of India.",
+      "12. Contact Information — Traders Trusted Academy, Krishna Nagar Colony, Alambagh, Lucknow, Uttar Pradesh, India. For educational enquiries, please use the Contact section of the official website. Website: https://www.traderstrustedacademy.org/",
+    ],
+  },
+  "Refund Policy": {
+    title: "Refund Policy",
+    updated: "Effective Date: 30 December 2026",
+    paragraphs: [
+      "1. Overview — Traders Trusted Academy provides educational programs focused on options trading, option selling, hedging, technical analysis and risk management. This Refund Policy explains how refund-related enquiries concerning educational program registrations and consultation bookings are handled.",
+      "2. Consultation Booking — The website advertises a 1:1 consultation booking at ₹299. Before completing payment, customers should review the consultation details and confirm the booking arrangements.",
+      "3. Educational Program Payments — Students should carefully review the educational program, included learning materials and applicable payment details before completing enrolment.",
+      "4. Refund Requests — Students who wish to request a refund should contact Traders Trusted Academy through the Contact section of the official website. Please provide: Full name used during registration; Registered mobile number or email address; Name of the educational program or consultation; Payment transaction reference; and Reason for the refund request.",
+      "5. Review of Refund Requests — Refund requests will be reviewed based on the nature of the transaction, service or educational access provided, applicable payment terms and relevant consumer protection laws. Where a payment has been duplicated, made in error or relates to a service that cannot be delivered, the academy may review the transaction and determine an appropriate resolution in accordance with applicable law.",
+      "6. Consultation and Session Changes — For consultation or educational session-related requests, students should contact the academy through its official website to discuss the applicable arrangements. Any rescheduling or cancellation will be subject to confirmation by the academy and applicable legal requirements.",
+      "7. Payment Processing — Where a refund is approved, the processing method and expected timeline will be communicated to the customer. Actual crediting time may depend on the payment provider and banking institution.",
+      "8. Important Notice — This policy does not remove or restrict any consumer rights available under applicable Indian law.",
+      "9. Policy Updates — Traders Trusted Academy may update this policy when necessary. The latest version will be published on the official website.",
+      "10. Contact Information — Traders Trusted Academy, Krishna Nagar Colony, Alambagh, Lucknow, Uttar Pradesh, India. For refund-related enquiries, please use the Contact section of: https://www.traderstrustedacademy.org/",
+    ],
+  },
+  "Risk Disclosure": {
+    title: "Risk Disclosure",
+    updated: "Effective Date: 30 December 2026",
+    paragraphs: [
+      "1. Important Risk Warning — Trading in financial markets, particularly Futures and Options (F&O), involves substantial financial risk and is not suitable for every individual. Traders Trusted Academy provides educational and mentorship programs to help individuals understand options trading, hedging, probability, technical analysis and risk management.",
+      "2. Educational Purpose Only — All educational materials, strategies, live market demonstrations, charts, examples and case studies are provided strictly for informational and educational purposes. Traders Trusted Academy is an independent educational mentorship provider. The academy does not provide SEBI-registered stock advisory services, buy/sell tips, portfolio management or personalized financial investment advice through its educational programs.",
+      "3. Risk of Options Trading — Options and derivatives trading involve significant risks, including: Partial or complete loss of trading capital; Sudden market price movements; High market volatility; Liquidity-related risks; Unexpected overnight market gaps; Changes in option premiums; Margin requirements; Expiry-related risks; and Substantial losses from incorrect position management. Even defined-risk strategies can result in the loss of the full amount of risk allocated to a position.",
+      "4. No Guaranteed Returns — Traders Trusted Academy does not promise or guarantee: Fixed monthly income; Guaranteed trading profits; Guaranteed investment returns; Specific portfolio growth; or Guaranteed success after course completion. Past performance, historical trading examples, student experiences and case studies do not guarantee future market outcomes.",
+      "5. Educational Examples and Case Studies — Any trading examples, historical market analysis, profit and loss statements, strategy demonstrations or educational case studies displayed on the website or during training are provided for learning purposes. They should not be considered a promise of future performance or an instruction to replicate a particular trade. Individual trading results may vary depending on market conditions, capital, experience, discipline and risk management.",
+      "6. Capital Protection and Individual Responsibility — Students are responsible for their own financial and trading decisions. Before participating in derivatives trading, individuals should: Understand the financial risks involved; Evaluate their financial position; Understand the maximum potential loss of a strategy; Apply appropriate position sizing; Follow suitable risk management practices; and Avoid trading with borrowed money or funds required for essential expenses.",
+      "7. Market Conditions — Financial markets are influenced by economic developments, government policies, interest rates, geopolitical events, liquidity and other unpredictable factors. No educational strategy can eliminate market risk or guarantee a particular outcome.",
+      "8. Independent Decision-Making — The purpose of our educational programs is to develop independent understanding of options trading, hedging and risk management. Students must independently evaluate all financial decisions and should seek appropriate professional guidance where necessary.",
+      "9. Acceptance of Risk — By accessing our educational materials, enrolling in our programs or participating in educational sessions, you acknowledge that: Derivatives trading involves substantial financial risk; Trading losses are possible; Educational content does not constitute personalized financial advice; No trading profit or return is guaranteed; and You are responsible for your independent financial and trading decisions.",
+      "10. Contact Information — Traders Trusted Academy, Krishna Nagar Colony, Alambagh, Lucknow, Uttar Pradesh, India. Website: https://www.traderstrustedacademy.org/ For enquiries, please use the Contact section of the official website.",
+    ],
+  },
+};
+
 export default function OptinClient() {
   const [videoPlaying, setVideoPlaying] = useState(false);
+  const [activePolicy, setActivePolicy] = useState<string | null>(null);
 
   useEffect(() => {
     const elements = Array.from(document.querySelectorAll<HTMLElement>(".optin-reveal"));
@@ -921,9 +992,102 @@ export default function OptinClient() {
             <p><strong>Educational Disclaimer:</strong> Traders Trusted Academy is an independent educational mentorship provider. All course modules, strategies, live charts, and case studies are strictly for informational and educational purposes. We do not provide SEBI-registered stock advisory, buy/sell tips, portfolio management, or financial investment advice.</p>
             <p><strong>Risk Warning:</strong> Trading derivatives (options and futures) involves substantial financial risk and is not suitable for all retail participants. Past performance and historical case study analyses do not guarantee future market outcomes. Capital preservation and disciplined risk-per-trade management must remain the individual student&apos;s sole responsibility.</p>
           </div>
-          <div className="footer-legal"><span>© 2026 Traders Trusted Academy. All rights reserved.</span><div><span>Privacy Policy</span><span>Terms of Education</span><span>Refund Policy</span><span>Risk Disclosure</span></div></div>
+          <div className="footer-legal">
+            <span>© 2026 Traders Trusted Academy. All rights reserved.</span>
+            <div>
+              {Object.keys(legalPolicies).map((policy) => (
+                <button
+                  key={policy}
+                  type="button"
+                  onClick={() => setActivePolicy(policy)}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    padding: 0,
+                    color: "inherit",
+                    font: "inherit",
+                    cursor: "pointer",
+                    textDecoration: "underline",
+                    textUnderlineOffset: "3px",
+                  }}
+                >
+                  {policy}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </footer>
+
+      {activePolicy && legalPolicies[activePolicy] && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="policy-modal-title"
+          onClick={() => setActivePolicy(null)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 1000,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "20px",
+            background: "rgba(3, 16, 13, 0.78)",
+            backdropFilter: "blur(6px)",
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: "min(620px, 100%)",
+              maxHeight: "82vh",
+              overflowY: "auto",
+              borderRadius: "18px",
+              padding: "28px 26px",
+              background: "linear-gradient(155deg, #0b352c 0%, #06211c 100%)",
+              border: "1px solid rgba(114, 244, 217, 0.34)",
+              boxShadow: "0 24px 60px rgba(0, 0, 0, 0.5)",
+              color: "#e6f5f1",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "16px", marginBottom: "14px" }}>
+              <div>
+                <h2 id="policy-modal-title" style={{ margin: 0, fontSize: "22px", fontWeight: 800, color: "#f4fbf9" }}>
+                  {legalPolicies[activePolicy].title}
+                </h2>
+                <p style={{ margin: "4px 0 0", fontSize: "12.5px", color: "#72f4d9" }}>
+                  {legalPolicies[activePolicy].updated}
+                </p>
+              </div>
+              <button
+                type="button"
+                aria-label="Close policy dialog"
+                onClick={() => setActivePolicy(null)}
+                style={{
+                  background: "rgba(114, 244, 217, 0.12)",
+                  border: "1px solid rgba(114, 244, 217, 0.3)",
+                  color: "#f4fbf9",
+                  borderRadius: "999px",
+                  width: "34px",
+                  height: "34px",
+                  fontSize: "20px",
+                  lineHeight: 1,
+                  cursor: "pointer",
+                  flexShrink: 0,
+                }}
+              >
+                ×
+              </button>
+            </div>
+            <div style={{ display: "grid", gap: "12px", fontSize: "14.5px", lineHeight: 1.65, color: "#c4ddd6" }}>
+              {legalPolicies[activePolicy].paragraphs.map((text, idx) => (
+                <p key={idx} style={{ margin: 0 }}>{text}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="optin-fixed-bottom-cta" role="region" aria-label="Offer booking bar">
         <div className="optin-fixed-cta-inner">
