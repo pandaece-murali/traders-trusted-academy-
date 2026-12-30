@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type CSSProperties } from "react";
+import AcademyGallerySection from "../academy-gallery-section";
 import FAQItem from "../faq-item";
 import { getFoilPointerProps } from "../foil-pointer";
 import HighlightReveal from "../highlight-reveal";
@@ -742,6 +743,8 @@ export default function OptinClient() {
           </div>
         </div>
       </section>
+
+      <AcademyGallerySection />
 
       {/* 4D. Student Stories & Live Classroom Videos (3 + 2 Centered Grid) */}
       <section className="optin-videos-section" aria-labelledby="optin-videos-title">

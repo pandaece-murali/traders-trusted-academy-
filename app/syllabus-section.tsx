@@ -164,16 +164,17 @@ export default function SyllabusSection() {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const name = String(formData.get("name") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
     const phone = String(formData.get("phone") ?? "").trim();
     const experience = String(formData.get("experience") ?? "").trim();
 
     fetch("/api/ghl-lead", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, phone, experience, formType: "syllabus" }),
+      body: JSON.stringify({ name, email, phone, experience, formType: "syllabus" }),
     }).catch((err) => console.warn("GHL lead sync failed:", err));
 
-    const message = `Hi, I would like the detailed options syllabus and a callback.\nName: ${name}\nPhone: ${phone}\nTrading experience: ${experience}`;
+    const message = `Hi, I would like the detailed options syllabus and a callback.\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nTrading experience: ${experience}`;
     window.open(`https://wa.me/919559421062?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
 
     const download = document.createElement("a");
@@ -255,6 +256,7 @@ export default function SyllabusSection() {
               <p className="lead-modal-intro">Share a few details and our academy team will help you find the right next step.</p>
               <form className="lead-form" onSubmit={requestSyllabus}>
                 <label className="lead-field"><span className="lead-field-label">Full Name <span className="required-mark" aria-hidden="true">*</span></span><span className="lead-control"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.5-3.5 3-5.5 7-5.5s6.5 2 7 5.5" /></svg><input name="name" type="text" placeholder="e.g. Ramesh Kumar" autoComplete="name" autoFocus required /></span></label>
+                <label className="lead-field"><span className="lead-field-label">Email Address <span className="required-mark" aria-hidden="true">*</span></span><span className="lead-control"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg><input name="email" type="email" placeholder="e.g. ramesh@example.com" autoComplete="email" required /></span></label>
                 <label className="lead-field"><span className="lead-field-label">Phone / WhatsApp <span className="required-mark" aria-hidden="true">*</span></span><span className="lead-control"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5 10 3l2 4.5-2 1.7a15 15 0 0 0 4.8 4.8l1.7-2L21 14l-.5 3c-.2 1.1-1.2 2-2.4 2A15.5 15.5 0 0 1 5 5.9c0-1.2.9-2.2 2-2.4Z" /></svg><input name="phone" type="tel" placeholder="98765 43210" autoComplete="tel" inputMode="tel" pattern="[0-9+() -]{10,}" required /></span></label>
                 <label className="lead-field lead-experience-field"><span className="lead-field-label">Trading Experience</span>
                   <select name="experience" defaultValue="Beginner (0–1 years)">

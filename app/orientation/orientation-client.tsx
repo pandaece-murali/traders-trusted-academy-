@@ -18,6 +18,7 @@ export default function OrientationClient() {
 
     const formData = new FormData(event.currentTarget);
     const name = String(formData.get("name") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
     const phone = String(formData.get("phone") ?? "").trim();
     const experience = String(formData.get("experience") ?? "");
     const capital = String(formData.get("capital") ?? "");
@@ -36,7 +37,7 @@ export default function OrientationClient() {
       const response = await fetch("/api/ghl-lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, experience, capital, losses, capitalConfirmed }),
+        body: JSON.stringify({ name, email, phone, experience, capital, losses, capitalConfirmed }),
       });
 
       const data = (await response.json()) as { ok?: boolean; error?: string };
@@ -147,6 +148,17 @@ export default function OrientationClient() {
                   type="text"
                   placeholder="e.g. Ramesh Kumar"
                   autoComplete="name"
+                  required
+                />
+              </label>
+
+              <label className="ori-field">
+                <span>Email Address *</span>
+                <input
+                  name="email"
+                  type="email"
+                  placeholder="e.g. ramesh@example.com"
+                  autoComplete="email"
                   required
                 />
               </label>
